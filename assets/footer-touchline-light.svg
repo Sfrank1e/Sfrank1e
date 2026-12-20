@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="134" viewBox="0 0 880 134" role="img" aria-label="Sfrankie Tunnel Celebration Footer">
+  <defs>
+    <linearGradient id="tunBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#edf5fd"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#edf5fd"/>
+    </linearGradient>
+    <radialGradient id="tunGlow" cx="12%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tunBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tunClip"><rect x="1" y="1" width="878" height="132" rx="18"/></clipPath>
+  </defs>
+  <style>
+    @keyframes hypeHop {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-1.5deg); }
+    }
+    @keyframes starTwinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.75); }
+      50% { opacity: 1; transform: scale(1.18); }
+    }
+    .hype { animation: hypeHop 2.4s ease-in-out infinite; }
+    .s1 { animation: starTwinkle 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .s2 { animation: starTwinkle 2.7s ease-in-out 0.8s infinite; transform-box: fill-box; transform-origin: center; }
+    .s3 { animation: starTwinkle 2.4s ease-in-out 1.4s infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+  <g clip-path="url(#tunClip)">
+    <rect width="880" height="134" fill="url(#tunBg)"/>
+    <rect width="880" height="134" fill="url(#tunGlow)"/>
+
+    <g stroke="#0284c7" stroke-opacity="0.16" stroke-width="1.2">
+      <line x1="88" y1="74" x2="250" y2="0"/>
+      <line x1="88" y1="74" x2="360" y2="0"/>
+      <line x1="88" y1="74" x2="0" y2="12"/>
+      <line x1="88" y1="74" x2="260" y2="134"/>
+    </g>
+
+    <path class="s1" d="M 38 30 L 40 22 L 42 30 L 50 32 L 42 34 L 40 42 L 38 34 L 30 32 Z" fill="#d97706"/>
+    <path class="s2" d="M 142 26 L 143.5 20 L 145 26 L 151 27.5 L 145 29 L 143.5 35 L 142 29 L 136 27.5 Z" fill="#0284c7"/>
+    <path class="s3" d="M 656 26 L 657.5 21 L 659 26 L 664 27.5 L 659 29 L 657.5 34 L 656 29 L 651 27.5 Z" fill="#d97706"/>
+
+    <ellipse cx="88" cy="118" rx="44" ry="6" fill="rgba(15, 23, 42, 0.14)"/>
+    <g transform="translate(88, 18)">
+      <g class="hype">
+        <image href="data:image/png;base64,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" x="-40" y="0" width="80" height="108" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+    </g>
+
+    <text x="164" y="48" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="800" letter-spacing="2" fill="#0284c7">FULL-TIME WHISTLE // OPEN TO COLLABORATE</text>
+    <text x="164" y="79" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="900" letter-spacing="-0.8" fill="#0b1526">Ready for the next big build together<tspan fill="#0284c7">_</tspan></text>
+    <text x="164" y="104" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="600" fill="#475569">edentuan1741@gmail.com  ·  t.me/Sfrankieee  ·  catholicpilgrimage.id.vn</text>
+
+    <g transform="translate(698, 45)">
+      <rect width="150" height="42" rx="21" fill="#0284c7"/>
+      <text x="75" y="25" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="900" letter-spacing="1.2" fill="#ffffff">PING TELEGRAM -&gt;</text>
+    </g>
+
+    <rect x="44" y="124" width="792" height="2" fill="url(#tunBeam)"/>
+  </g>
+  <rect x="1" y="1" width="878" height="132" rx="18" fill="none" stroke="#c9daee" stroke-width="1.3"/>
+</svg>

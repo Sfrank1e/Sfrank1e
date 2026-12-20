@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="168" viewBox="0 0 432 168" role="img" aria-label="grok2api-server">
+  <defs>
+    <radialGradient id="cGlow" cx="85%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#00add8" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#00add8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cClip"><rect x="1" y="1" width="430" height="166" rx="16"/></clipPath>
+  </defs>
+  <style>
+    @keyframes dashRun { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+    @keyframes waveRun { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+    @keyframes pulseNode { 0%, 100% { opacity: 1; } 50% { opacity: 0.38; } }
+    @keyframes pingRing { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.45); opacity: 0; } }
+    @keyframes knobPulse { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-1.5px); } }
+    .dash-run { animation: dashRun 2.4s linear infinite; }
+    .wave-trace { animation: waveRun 1.8s linear infinite; }
+    .pulse-node { animation: pulseNode 2.2s ease-in-out infinite; }
+    .ping-ring { animation: pingRing 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .knob-slide { animation: knobPulse 2.8s ease-in-out infinite; }
+  </style>
+
+  <g clip-path="url(#cClip)">
+    <rect width="432" height="168" fill="#ffffff"/>
+    <rect width="432" height="168" fill="url(#cGlow)"/>
+    <rect x="22" y="1" width="84" height="3.2" rx="1.6" fill="#00add8"/>
+
+    <text x="22" y="31" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="800" letter-spacing="1.4" fill="#00add8">03 // GOLANG · API SERVER</text>
+    <text x="22" y="64" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20.5" font-weight="900" letter-spacing="-0.6" fill="#0b1526">grok2api-server</text>
+    <text x="22" y="88" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" fill="#475569">High-throughput Go API gateway &amp; proxy</text>
+    <text x="22" y="106" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.8" fill="#475569">engineered for low-latency streaming.</text>
+
+    <g transform="translate(22, 126)"><rect width="29" height="22" rx="6" fill="#f0f6fc" stroke="#00add8" stroke-opacity="0.4" stroke-width="1"/><text x="14.5" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0b1526">Go</text></g><g transform="translate(57, 126)"><rect width="74" height="22" rx="6" fill="#f0f6fc" stroke="#00add8" stroke-opacity="0.4" stroke-width="1"/><text x="37.2" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0b1526">Streaming</text></g><g transform="translate(138, 126)"><rect width="42" height="22" rx="6" fill="#f0f6fc" stroke="#00add8" stroke-opacity="0.4" stroke-width="1"/><text x="21.0" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0b1526">REST</text></g><g transform="translate(186, 126)"><rect width="55" height="22" rx="6" fill="#f0f6fc" stroke="#00add8" stroke-opacity="0.4" stroke-width="1"/><text x="27.5" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" fill="#0b1526">Docker</text></g>
+    
+        <g transform="translate(302, 26)">
+          <rect width="110" height="116" rx="13" fill="#f5f9fe" stroke="#00add8" stroke-opacity="0.45" stroke-width="1.2"/>
+          <!-- Top Bar: Official Go Brand Logo + Green 200 OK Badge -->
+          <rect x="1" y="1" width="108" height="24" rx="12" fill="#e6f0fa"/>
+          <line x1="1" y1="25" x2="109" y2="25" stroke="#dce8f5" stroke-width="0.9"/>
+          <g transform="translate(10, 5) scale(0.62)"><path d="M1.811 10.231c-.047 0-.058-.023-.035-.059l.246-.315c.023-.035.081-.058.128-.058h4.172c.046 0 .058.035.035.07l-.199.303c-.023.036-.082.07-.117.07zM.047 11.306c-.047 0-.059-.023-.035-.058l.245-.316c.023-.035.082-.058.129-.058h5.328c.047 0 .07.035.058.07l-.093.28c-.012.047-.058.07-.105.07zm2.828 1.075c-.047 0-.059-.035-.035-.07l.163-.292c.023-.035.07-.07.117-.07h2.337c.047 0 .07.035.07.082l-.023.28c0 .047-.047.082-.082.082zm12.129-2.36c-.736.187-1.239.327-1.963.514-.176.046-.187.058-.34-.117-.174-.199-.303-.327-.548-.444-.737-.362-1.45-.257-2.115.175-.795.514-1.204 1.274-1.192 2.22.011.935.654 1.706 1.577 1.835.795.105 1.46-.175 1.987-.77.105-.13.198-.27.315-.434H10.47c-.245 0-.304-.152-.222-.35.152-.362.432-.97.596-1.274a.315.315 0 01.292-.187h4.253c-.023.316-.023.631-.07.947a4.983 4.983 0 01-.958 2.29c-.841 1.11-1.94 1.8-3.33 1.986-1.145.152-2.209-.07-3.143-.77-.865-.655-1.356-1.52-1.484-2.595-.152-1.274.222-2.419.993-3.424.83-1.086 1.928-1.776 3.272-2.02 1.098-.2 2.15-.07 3.096.571.62.41 1.063.97 1.356 1.648.07.105.023.164-.117.2m3.868 6.461c-1.064-.024-2.034-.328-2.852-1.029a3.665 3.665 0 01-1.262-2.255c-.21-1.32.152-2.489.947-3.529.853-1.122 1.881-1.706 3.272-1.95 1.192-.21 2.314-.095 3.33.595.923.63 1.496 1.484 1.648 2.605.198 1.578-.257 2.863-1.344 3.962-.771.783-1.718 1.273-2.805 1.495-.315.06-.63.07-.934.106zm2.78-4.72c-.011-.153-.011-.27-.034-.387-.21-1.157-1.274-1.81-2.384-1.554-1.087.245-1.788.935-2.045 2.033-.21.912.234 1.835 1.075 2.21.643.28 1.285.244 1.905-.07.923-.48 1.425-1.228 1.484-2.233z" fill="#00add8"/></g>
+          <rect x="64" y="6.5" width="38" height="13" rx="6.5" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-opacity="0.55" stroke-width="0.8"/>
+          <circle class="pulse-node" cx="71" cy="13" r="2.1" fill="#34d399"/>
+          <text x="86" y="15.8" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="6.8" font-weight="800" fill="#34d399">200</text>
+
+          <!-- Endpoint Request Line -->
+          <text x="10" y="39" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7.2" font-weight="800" fill="#00add8">POST</text>
+          <text x="32" y="39" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7.2" font-weight="700" fill="#475569">/v1/chat/sse</text>
+
+          <!-- Animated SSE Streaming Waveform Graph -->
+          <rect x="10" y="46" width="90" height="40" rx="7" fill="#ffffff" stroke="#dce8f5" stroke-width="0.9"/>
+          <path d="M 14 72 L 24 72 L 30 58 L 36 77 L 43 52 L 50 70 L 58 63 L 65 74 L 73 54 L 80 68 L 96 68" fill="none" stroke="#00add8" stroke-opacity="0.25" stroke-width="3" stroke-linejoin="round"/>
+          <path class="wave-trace" d="M 14 72 L 24 72 L 30 58 L 36 77 L 43 52 L 50 70 L 58 63 L 65 74 L 73 54 L 80 68 L 96 68" fill="none" stroke="#00add8" stroke-width="1.7" stroke-dasharray="18 8" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Bottom Latency & Stream Chips -->
+          <text x="10" y="103" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7.5" font-weight="800" fill="#0b1526">SSE STREAM</text>
+          <text x="100" y="103" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="7.5" font-weight="800" fill="#00add8">LOW-LAT</text>
+        </g>
+  </g>
+  <rect x="1" y="1" width="430" height="166" rx="16" fill="none" stroke="#c9daee" stroke-width="1.2"/>
+</svg>

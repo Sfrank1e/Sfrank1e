@@ -1,0 +1,259 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="384" viewBox="0 0 880 384" role="img" aria-label="Sfrankie Matchday Cinema Hero Banner">
+  <defs>
+    <linearGradient id="skyBg" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#050a12"/>
+      <stop offset="52%" stop-color="#09101a"/>
+      <stop offset="100%" stop-color="#0c1a2e"/>
+    </linearGradient>
+
+    <linearGradient id="floodL" x1="0" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="floodR" x1="1" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="#facc15" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#f1f5f9"/>
+      <stop offset="68%" stop-color="#f1f5f9"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+
+    <linearGradient id="horizonBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="cometGrad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#facc15" stop-opacity="1"/>
+    </linearGradient>
+
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0.4">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="pitchGlow" cx="67%" cy="74%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+
+    <clipPath id="heroClip">
+      <rect x="1" y="1" width="878" height="382" rx="20"/>
+    </clipPath>
+    <clipPath id="crestClip">
+      <rect x="38" y="252" width="388" height="72" rx="14"/>
+    </clipPath>
+    <clipPath id="ledClip">
+      <rect x="0" y="346" width="880" height="36"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    @keyframes floodSweepL {
+      0%, 100% { transform: rotate(-5deg); opacity: 0.72; }
+      50% { transform: rotate(8deg); opacity: 1; }
+    }
+    @keyframes floodSweepR {
+      0%, 100% { transform: rotate(6deg); opacity: 0.65; }
+      50% { transform: rotate(-7deg); opacity: 1; }
+    }
+    @keyframes passLaser {
+      0% { stroke-dashoffset: 340; opacity: 0; }
+      14% { opacity: 0.95; }
+      38% { stroke-dashoffset: 0; opacity: 0.95; }
+      52% { stroke-dashoffset: -120; opacity: 0; }
+      100% { stroke-dashoffset: -120; opacity: 0; }
+    }
+    @keyframes strikerKick {
+      0%, 32% { transform: translate(0px, 0px) rotate(0deg); }
+      40% { transform: translate(-6px, 5px) rotate(-3deg); }
+      48% { transform: translate(8px, -11px) rotate(2.5deg); }
+      66% { transform: translate(2px, -3px) rotate(0.5deg); }
+      100% { transform: translate(0px, 0px) rotate(0deg); }
+    }
+    @keyframes impactBurst {
+      0%, 41% { opacity: 0; transform: scale(0.3); }
+      46% { opacity: 1; transform: scale(1.15); }
+      62% { opacity: 0; transform: scale(1.8); }
+      100% { opacity: 0; transform: scale(1.8); }
+    }
+    @keyframes ballFlight {
+      0%, 42% { opacity: 0; transform: translate(0px, 0px) scale(0.75); }
+      45% { opacity: 1; transform: translate(0px, 0px) scale(1); }
+      68% { opacity: 1; transform: translate(148px, -116px) scale(0.78); }
+      82% { opacity: 1; transform: translate(152px, -96px) scale(0.72); }
+      94%, 100% { opacity: 0; transform: translate(152px, -92px) scale(0.65); }
+    }
+    @keyframes cometDraw {
+      0%, 42% { stroke-dashoffset: 220; opacity: 0; }
+      48% { opacity: 0.95; }
+      70% { stroke-dashoffset: 0; opacity: 0.9; }
+      84%, 100% { stroke-dashoffset: 0; opacity: 0; }
+    }
+    @keyframes netRipple {
+      0%, 64% { transform: scaleX(1); }
+      71% { transform: scaleX(1.09); }
+      78% { transform: scaleX(0.97); }
+      85%, 100% { transform: scaleX(1); }
+    }
+    @keyframes goalFlash {
+      0%, 64% { opacity: 0; transform: translateY(4px); }
+      70% { opacity: 1; transform: translateY(0px); }
+      90% { opacity: 1; transform: translateY(0px); }
+      98%, 100% { opacity: 0; transform: translateY(-2px); }
+    }
+    @keyframes marqueeRun {
+      0% { transform: translateX(0px); }
+      100% { transform: translateX(-1380px); }
+    }
+    @keyframes sheenGlide {
+      0%, 65% { transform: translateX(-160px); }
+      100% { transform: translateX(520px); }
+    }
+    @keyframes moteDrift {
+      0% { transform: translateY(18px); opacity: 0; }
+      30% { opacity: 0.85; }
+      80% { opacity: 0.55; }
+      100% { transform: translateY(-48px); opacity: 0; }
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+    .flood-l { animation: floodSweepL 9s ease-in-out infinite; transform-origin: 90px 0px; }
+    .flood-r { animation: floodSweepR 11s ease-in-out infinite; transform-origin: 790px 0px; }
+    .pass-arc { stroke-dasharray: 340; animation: passLaser 5.2s ease-out infinite; }
+    .striker { animation: strikerKick 5.2s ease-in-out infinite; transform-origin: 588px 260px; }
+    .burst { animation: impactBurst 5.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .ball { animation: ballFlight 5.2s cubic-bezier(0.2, 0.85, 0.3, 1) infinite; }
+    .comet { stroke-dasharray: 220; animation: cometDraw 5.2s ease-out infinite; }
+    .net-box { animation: netRipple 5.2s ease-out infinite; }
+    .goal-tag { animation: goalFlash 5.2s ease-out infinite; }
+    .marquee { animation: marqueeRun 18s linear infinite; }
+    .sheen { animation: sheenGlide 4.8s ease-in-out infinite; }
+    .mote-1 { animation: moteDrift 5.5s ease-in-out infinite; }
+    .mote-2 { animation: moteDrift 7.2s ease-in-out 1.4s infinite; }
+    .mote-3 { animation: moteDrift 6.4s ease-in-out 2.8s infinite; }
+    .live-dot { animation: livePulse 2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+  </style>
+
+  <g clip-path="url(#heroClip)">
+    <rect width="880" height="384" fill="url(#skyBg)"/>
+    <polygon class="flood-l" points="60,0 165,0 480,350 180,350" fill="url(#floodL)"/>
+    <polygon class="flood-r" points="725,0 845,0 680,350 420,350" fill="url(#floodR)"/>
+    <rect width="880" height="384" fill="url(#pitchGlow)"/>
+
+    <!-- Stadium Horizon & Perspective Pitch Floor -->
+    <path d="M 0 228 Q 440 198 880 228" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.4"/>
+    <g><line x1="205" y1="226" x2="-120" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="272" y1="226" x2="40" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="335" y1="226" x2="190" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="398" y1="226" x2="340" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="461" y1="226" x2="490" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="524" y1="226" x2="640" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="587" y1="226" x2="790" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="658" y1="226" x2="960" y2="348" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1"/><line x1="0" y1="242" x2="880" y2="242" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/><line x1="0" y1="264" x2="880" y2="264" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/><line x1="0" y1="290" x2="880" y2="290" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/><line x1="0" y1="320" x2="880" y2="320" stroke="rgba(56, 189, 248, 0.08)" stroke-width="1"/></g>
+    <ellipse cx="600" cy="296" rx="144" ry="26" fill="none" stroke="rgba(56, 189, 248, 0.16)" stroke-width="1.3" stroke-dasharray="6 5"/>
+    <rect x="0" y="226" width="880" height="1.6" fill="url(#horizonBeam)" opacity="0.55"/>
+
+    <circle class="mote-1" cx="474" cy="186" r="2.2" fill="#38bdf8"/>
+    <circle class="mote-2" cx="696" cy="166" r="2.6" fill="#facc15"/>
+    <circle class="mote-3" cx="536" cy="118" r="1.8" fill="#38bdf8"/>
+
+    <text x="652" y="274" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="246" font-weight="900" letter-spacing="-14" fill="#38bdf8" fill-opacity="0.05" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.8">10</text>
+
+    <!-- Top-Right Rippling Goalpost -->
+    <g transform="translate(744, 48)">
+      <g class="net-box" style="transform-origin: 48px 46px;">
+        <path d="M 8 6 L 96 6 L 106 86 L 14 86 Z" fill="rgba(56, 189, 248, 0.12)" stroke="#38bdf8" stroke-opacity="0.34" stroke-width="1"/>
+        <path d="M 26 6 L 32 86 M 46 6 L 52 86 M 66 6 L 72 86 M 86 6 L 92 86 M 10 26 L 98 26 M 12 46 L 101 46 M 13 66 L 104 66" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="0.9"/>
+        <path d="M 8 88 L 8 6 L 96 6 L 96 88" fill="none" stroke="#f8fafc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="76" cy="28" r="11" fill="none" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <circle cx="76" cy="28" r="3.2" fill="#facc15"/>
+      </g>
+    </g>
+
+    <g transform="translate(738, 146)">
+      <g class="goal-tag">
+        <rect width="116" height="22" rx="11" fill="#facc15"/>
+        <text x="58" y="14.5" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="900" letter-spacing="1.2" fill="#09101a">SHIPPED // 10</text>
+      </g>
+    </g>
+
+    <!-- Top Live Pill -->
+    <g transform="translate(38, 28)">
+      <rect width="248" height="26" rx="13" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.38)" stroke-width="1"/>
+      <circle class="live-dot" cx="15" cy="13" r="3.8" fill="#34d399"/>
+      <text x="27" y="16.5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10" font-weight="800" letter-spacing="1.3" fill="#38bdf8">MATCHDAY LIVE // HCMC · 2026</text>
+    </g>
+
+    <!-- Editorial Title & Bio -->
+    <text x="38" y="122" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="68" font-weight="900" letter-spacing="-3" fill="url(#titleGrad)">sfrankie<tspan fill="#38bdf8">_</tspan></text>
+    <text x="40" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="18.5" font-weight="800" fill="#f1f5f9">Full-Stack Web &amp; Mobile Playmaker</text>
+    <text x="40" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13.5" fill="#94a3b8">Architecting Node.js / Go APIs, Expo mobile apps &amp; kinetic Next.js UIs.</text>
+    <text x="40" y="203" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#38bdf8">FPT UNIVERSITY (SEP490)  ·  GITHUB.COM/SFRANK1E</text>
+
+    <!-- Holographic Live Stats Strip -->
+    <g>
+      <rect x="38" y="252" width="388" height="72" rx="14" fill="#0d1a2d" fill-opacity="0.88" stroke="#1e324d" stroke-width="1.2"/>
+      <rect x="38" y="252" width="5" height="72" rx="2.5" fill="#38bdf8"/>
+
+      <text x="58" y="276" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#64748b">SEASON OUTPUT</text>
+      <text x="58" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="900" fill="#38bdf8">1,474+</text>
+
+      <line x1="164" y1="266" x2="164" y2="310" stroke="#16263b" stroke-width="1"/>
+      <text x="180" y="276" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#64748b">PRIMARY ENGINE</text>
+      <text x="180" y="303" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15.5" font-weight="800" fill="#f1f5f9">TS · React · Go</text>
+
+      <line x1="316" y1="266" x2="316" y2="310" stroke="#16263b" stroke-width="1"/>
+      <text x="330" y="276" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#64748b">SQUAD NO.</text>
+      <text x="330" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="900" fill="#facc15">#10</text>
+
+      <g clip-path="url(#crestClip)">
+        <polygon class="sheen" points="0,252 68,252 24,324 -44,324" fill="url(#sheenGrad)"/>
+      </g>
+    </g>
+
+    <!-- Laser Pass -> Striker Volley -> Comet Ball -->
+    <path class="pass-arc" d="M 432 324 Q 514 276 626 226" fill="none" stroke="#38bdf8" stroke-width="2.6" stroke-linecap="round"/>
+
+    <ellipse cx="590" cy="312" rx="64" ry="10" fill="rgba(0, 0, 0, 0.45)"/>
+    <g class="striker">
+      <image href="data:image/png;base64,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" x="489" y="108" width="199" height="204" preserveAspectRatio="xMidYMid meet"/>
+    </g>
+
+    <g transform="translate(656, 200)">
+      <g class="burst">
+        <circle r="18" fill="none" stroke="#facc15" stroke-width="2.4"/>
+        <path d="M 0 -24 L 0 -10 M 0 10 L 0 24 M -24 0 L -10 0 M 10 0 L 24 0 M -16 -16 L -8 -8 M 16 16 L 8 8 M -16 16 L -8 8 M 16 -16 L 8 -8" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <path class="comet" d="M 664 196 Q 736 130 818 76" fill="none" stroke="url(#cometGrad)" stroke-width="6.5" stroke-linecap="round"/>
+    <g transform="translate(664, 196)">
+      <g class="ball">
+        <circle r="15" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+        <polygon points="0,-6.5 6,-1.5 3.5,5.5 -3.5,5.5 -6,-1.5" fill="#0f172a"/>
+        <line x1="0" y1="-6.5" x2="0" y2="-14.5" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="6" y1="-1.5" x2="13.5" y2="-4.5" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="-6" y1="-1.5" x2="-13.5" y2="-4.5" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="3.5" y1="5.5" x2="10" y2="12" stroke="#0f172a" stroke-width="1.6"/>
+        <line x1="-3.5" y1="5.5" x2="-10" y2="12" stroke="#0f172a" stroke-width="1.6"/>
+      </g>
+    </g>
+
+    <!-- Stadium LED Marquee -->
+    <g clip-path="url(#ledClip)">
+      <rect x="0" y="346" width="880" height="38" fill="#060c15"/>
+      <line x1="0" y1="346" x2="880" y2="346" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+      <g class="marquee">
+        <text x="0" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#38bdf8">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,474+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
+        <text x="1380" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#38bdf8">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,474+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
+      </g>
+    </g>
+  </g>
+
+  <rect x="1" y="1" width="878" height="382" rx="20" fill="none" stroke="#1e324d" stroke-width="1.3"/>
+  <path d="M 16 28 L 16 16 L 28 16 M 852 16 L 864 16 L 864 28" fill="none" stroke="#38bdf8" stroke-width="1.8" stroke-opacity="0.7"/>
+</svg>
