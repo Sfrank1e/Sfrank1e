@@ -14,6 +14,7 @@ import json
 import math
 import os
 import re
+import urllib.error
 import urllib.request
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -22,20 +23,57 @@ USERNAME = os.environ.get("GH_USERNAME", "Sfrank1e")
 ORGS = ["nghich-ngom-lung-tung", "Catholic-Pilgrimage"]
 THESIS_ORG = "Catholic-Pilgrimage"
 STATS_TOKEN = os.environ.get("STATS_TOKEN", "").strip()
-TOKEN = STATS_TOKEN or os.environ.get("GITHUB_TOKEN", "").strip()
+PUBLIC_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
+TOKEN = STATS_TOKEN or PUBLIC_TOKEN
 CACHE = Path(__file__).resolve().parent.parent / "assets" / "data.json"
-EXCLUDED_LANGS = {"HTML", "CSS", "SCSS", "Less", "Dockerfile", "Makefile", "Batchfile", "Procfile"}
+EXCLUDED_LANGS = {
+    "HTML",
+    "CSS",
+    "SCSS",
+    "Less",
+    "EJS",
+    "Dockerfile",
+    "Makefile",
+    "Batchfile",
+    "Procfile",
+}
 
 
-def _get(url: str, api: bool = False) -> bytes:
+def _get_with_token(url: str, api: bool = False, token: str = "") -> bytes:
     headers = {"User-Agent": "Sfrank1e-profile-builder"}
     if api:
         headers["Accept"] = "application/vnd.github+json"
-        if TOKEN:
-            headers["Authorization"] = f"Bearer {TOKEN}"
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=25) as resp:
         return resp.read()
+
+
+def _get(url: str, api: bool = False) -> bytes:
+    if not api:
+        return _get_with_token(url, api=False)
+    # Try primary token first; if a fine-grained user PAT returns 403 on org public endpoints,
+    # fall back cleanly to GITHUB_TOKEN (in Actions) or unauthenticated public REST!
+    tokens_to_try: list[str] = []
+    if STATS_TOKEN:
+        tokens_to_try.append(STATS_TOKEN)
+    if PUBLIC_TOKEN and PUBLIC_TOKEN not in tokens_to_try:
+        tokens_to_try.append(PUBLIC_TOKEN)
+    tokens_to_try.append("")
+
+    last_exc: Exception | None = None
+    for tok in tokens_to_try:
+        try:
+            return _get_with_token(url, api=True, token=tok)
+        except urllib.error.HTTPError as exc:
+            last_exc = exc
+            if exc.code in (401, 403) and tok != "":
+                continue
+            raise
+    if last_exc:
+        raise last_exc
+    return _get_with_token(url, api=True, token="")
 
 
 def _api(path: str):
@@ -151,17 +189,20 @@ def _collect_repos() -> tuple[list[dict], list[str], str]:
       keeping private repository names strictly out of public_showcase_repos / data.json.
     - Otherwise scans all public repos (including Sfrank1e/Sfrank1e Python scripts) + ORGS.
     """
+    allowed_owners = {USERNAME.lower(), *(o.lower() for o in ORGS)}
     seen: dict[str, dict] = {}
     if STATS_TOKEN:
         lang_scope = "ALL REPOS"
-        for page in (1, 2):
+        for page in range(1, 4):
             batch = list(
                 _api(
-                    f"/user/repos?affiliation=owner,collaborator,organization_member&per_page=100&page={page}"
+                    f"/user/repos?affiliation=owner,organization_member&visibility=all&per_page=100&page={page}"
                 )
             )
             for r in batch:
-                seen[r["full_name"].lower()] = r
+                owner_login = (r.get("owner") or {}).get("login", "").lower()
+                if owner_login in allowed_owners:
+                    seen[r["full_name"].lower()] = r
             if len(batch) < 100:
                 break
         for org in ORGS:
@@ -239,7 +280,11 @@ def fetch_repos_and_languages(cached: dict | None = None) -> dict:
 
     repos.sort(key=lambda r: r["pushed_at"], reverse=True)
     out: dict = {"repos": repos}
-    if complete_langs and lang_bytes:
+    if not STATS_TOKEN and cached and cached.get("lang_scope") == "ALL REPOS" and cached.get("language_weights"):
+        out["languages"] = cached["languages"]
+        out["language_weights"] = cached["language_weights"]
+        out["lang_scope"] = "ALL REPOS"
+    elif complete_langs and lang_bytes:
         out["languages"] = lang_bytes
         out["language_weights"] = {k: round(v, 2) for k, v in lang_weights.items()}
         out["lang_scope"] = lang_scope
