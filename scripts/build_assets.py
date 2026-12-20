@@ -9,7 +9,7 @@ from pathlib import Path
 
 from github_data import load_data
 from svg_theme import encode_sprite_png
-from svg_heroes import build_footer_tunnel, build_hero_compact, build_typing_bar
+from svg_heroes import build_footer_tunnel, build_hero_compact
 from svg_sections import PROJECTS, build_project_card
 from svg_extras import (
     build_bento_telemetry,
@@ -30,27 +30,19 @@ def main() -> None:
 
     data = load_data()
     total_contributions = data["calendar"]["total"]
-    streak = data["stats"]["current_streak"]
 
     kick_uri, kw, kh = encode_sprite_png(SPRITES_DIR / "kick_volley.webp", max_height=196)
     idle_uri, iw, ih = encode_sprite_png(SPRITES_DIR / "idle.webp", max_height=150)
     drib_uri, dw, dh = encode_sprite_png(SPRITES_DIR / "dribble.webp", max_height=92)
     hype_uri, hw, hh = encode_sprite_png(SPRITES_DIR / "hype.webp", max_height=126)
 
-    # 1. Rich Midnight Stadium Hero (unified dark contrast island for both Light & Dark GitHub!)
+    # 1. Rich Midnight Stadium Hero
     (ASSETS_DIR / "hero-cinema.svg").write_text(
         build_hero_compact(kick_uri, kw, kh, total_contributions=total_contributions),
         encoding="utf-8",
     )
 
-    # 2. Frameless Open-Canvas Cycling Typing Bar + 5 Solid Vibrant Action Pills (Dark/Light text)
-    for mode in ("dark", "light"):
-        (ASSETS_DIR / f"typing-bar-{mode}.svg").write_text(
-            build_typing_bar(mode, total_contributions=total_contributions, streak=streak),
-            encoding="utf-8",
-        )
-
-    # 3. 2-Column Rich Dark Bento Pair: Left = macOS Neofetch Terminal, Right = Live GitHub Telemetry
+    # 2. 2-Column Rich Dark Bento Pair: Left = macOS Neofetch Terminal, Right = Live GitHub Telemetry
     (ASSETS_DIR / "bento-terminal.svg").write_text(
         build_bento_terminal(idle_uri, iw, ih, data),
         encoding="utf-8",

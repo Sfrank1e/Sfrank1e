@@ -28,9 +28,9 @@ def build_hero_compact(kick_uri: str, kw: int, kh: int, total_contributions: int
         )
 
     ticker_text = (
-        f"FULL-STACK ENGINEER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  "
-        f"NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  "
-        f"CLOUDINARY  ·  GEMINI AI  ·  {total_contributions:,}+ COMMITS  ·  FPT UNIV SEP490  ·  "
+        f"FULL-STACK BUILDER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  "
+        f"NODE.JS  ·  GOLANG  ·  TYPESCRIPT  ·  POSTGRESQL  ·  MONGODB  ·  "
+        f"DOCKER  ·  BROWSER EXTENSIONS  ·  {total_contributions:,}+ COMMITS  ·  HO CHI MINH CITY  ·  "
     )
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Full-Stack Developer Banner">
@@ -151,9 +151,9 @@ def build_hero_compact(kick_uri: str, kw: int, kh: int, total_contributions: int
 
     <!-- Crisp Hero Name & Tagline -->
     <text x="38" y="118" font-family="{FONT_SANS}" font-size="66" font-weight="900" letter-spacing="-3" fill="url(#titleGrad)">sfrankie<tspan fill="#38bdf8">_</tspan></text>
-    <text x="40" y="152" font-family="{FONT_SANS}" font-size="19" font-weight="800" fill="#f1f5f9">Full-Stack Web &amp; Mobile Developer</text>
-    <text x="40" y="178" font-family="{FONT_SANS}" font-size="13.5" fill="#94a3b8">Node.js &amp; Go APIs · React Native (Expo) · Next.js 16 Interactive Systems</text>
-    <text x="40" y="206" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="1.1" fill="#facc15">FPT UNIVERSITY (SEP490)  ·  OPEN FOR FULL-STACK ROLES</text>
+    <text x="40" y="152" font-family="{FONT_SANS}" font-size="19" font-weight="800" fill="#f1f5f9">Full-Stack Web, Mobile &amp; Tooling Builder</text>
+    <text x="40" y="178" font-family="{FONT_SANS}" font-size="13.5" fill="#94a3b8">Shipping kinetic Next.js web apps, Go API gateways, Expo mobile &amp; dev tools.</text>
+    <text x="40" y="206" font-family="{FONT_MONO}" font-size="11" font-weight="800" letter-spacing="1.1" fill="#facc15">WEB · MOBILE · GOLANG · AUTOMATION  //  OPEN TO COLLABORATE</text>
 
     <!-- Laser Pass -> Striker Volley -> Comet Ball -->
     <path class="pass-arc" d="M 454 242 Q 530 202 634 158" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round"/>
@@ -327,7 +327,7 @@ def build_footer_tunnel(hype_uri: str, hw: int, hh: int) -> str:
 
     <text x="164" y="48" font-family="{FONT_MONO}" font-size="10" font-weight="800" letter-spacing="2" fill="#38bdf8">FULL-TIME WHISTLE // OPEN TO COLLABORATE</text>
     <text x="164" y="79" font-family="{FONT_SANS}" font-size="24" font-weight="900" letter-spacing="-0.8" fill="#f1f5f9">Ready for the next big build together<tspan fill="#38bdf8">_</tspan></text>
-    <text x="164" y="104" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="#94a3b8">edentuan1741@gmail.com  ·  t.me/Sfrankieee  ·  catholicpilgrimage.id.vn</text>
+    <text x="164" y="104" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="#94a3b8">edentuan1741@gmail.com  ·  t.me/Sfrankieee  ·  @nghich-ngom-lung-tung</text>
 
     <g transform="translate(698, 45)">
       <rect width="150" height="42" rx="21" fill="#38bdf8"/>

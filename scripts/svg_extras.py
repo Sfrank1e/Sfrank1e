@@ -22,32 +22,18 @@ LANG_COLORS = {
     "PLpgSQL": "#818cf8",
 }
 
-# 24 Full-Color Squircle App Tiles (2 rows x 12 icons): (code, short_label, tile_bg, icon_fill)
+# 10 Core Weapons in 1 Crisp Focused Row (Ember Command / antfu restraint — zero 24-icon clutter!)
 SKILL_TILES = [
     ("TS", "TypeScript", "#3178c6", "#ffffff"),
     ("NX", "Next.js", "#111827", "#ffffff"),
     ("RC", "React", "#0b253a", "#61dafb"),
-    ("RN", "RNative", "#083344", "#22d3ee"),
-    ("EP", "Expo", "#312e81", "#e0e7ff"),
-    ("TW", "Tailwind", "#0c4a6e", "#38bdf8"),
-    ("VT", "Vite", "#5b21b6", "#fde047"),
-    ("CV", "Canvas2D", "#831843", "#f472b6"),
+    ("EP", "Expo / RN", "#312e81", "#e0e7ff"),
     ("ND", "Node.js", "#14532d", "#4ade80"),
     ("GO", "Golang", "#007d9c", "#ffffff"),
-    ("EX", "Express", "#1e293b", "#f8fafc"),
-    ("IO", "Socket.IO", "#0f172a", "#38bdf8"),
-    ("AI", "Gemini", "#1e3a8a", "#93c5fd"),
-    ("GQ", "GraphQL", "#701a75", "#f472b6"),
-    ("PG", "Postgres", "#1e3a8a", "#ffffff"),
+    ("PG", "PostgreSQL", "#1e3a8a", "#ffffff"),
     ("MG", "MongoDB", "#064e3b", "#34d399"),
-    ("SQ", "Sequelize", "#0369a1", "#bae6fd"),
     ("FB", "Firebase", "#7c2d12", "#fbbf24"),
-    ("CL", "Cloudinary", "#312e81", "#a5b4fc"),
     ("DK", "Docker", "#0284c7", "#ffffff"),
-    ("CI", "Actions", "#1d4ed8", "#ffffff"),
-    ("VC", "Vercel", "#090d16", "#ffffff"),
-    ("PO", "payOS", "#4c1d95", "#ddd6fe"),
-    ("VM", "VIETMAP", "#9a3412", "#fed7aa"),
 ]
 
 
@@ -61,11 +47,11 @@ def build_bento_terminal(idle_uri: str, iw: int, ih: int, data: dict) -> str:
     draw_w = round(draw_h * (iw / max(1, ih)))
 
     rows = [
-        ("ROLE", "Full-Stack Web & Mobile"),
-        ("SCHOOL", "FPT Univ · SEP490 Thesis"),
+        ("FOCUS", "Web Apps · Mobile · Go APIs"),
+        ("TOOLS", "Extensions & Live Automation"),
         ("STACK", "TS · Next.js · Expo · Go"),
         ("DATA", "Postgres · Mongo · Docker"),
-        ("ACTIVE", f"{stats['active_days']}d active · UTC+7"),
+        ("ACTIVE", f"{stats['active_days']}d active · HCMC (UTC+7)"),
     ]
     row_svg = []
     ry = 92
@@ -219,32 +205,29 @@ def build_bento_telemetry(data: dict) -> str:
 
 def build_frameless_skill_icons(mode: str) -> str:
     """
-    Frameless Open-Canvas 24 Full-Color Squircle App-Icon Grid (880 x 162, 2 rows x 12 icons).
-    Transparent background so colorful saturated app tiles pop directly on GitHub Light/Dark!
+    Frameless Open-Canvas 10 Core Squircle App-Icon Row (880 x 86, 1 crisp focused row!).
     """
     is_dark = mode == "dark"
-    W, H = 880, 162
+    W, H = 880, 86
     lbl_col = "#cbd5e1" if is_dark else "#334155"
 
     tiles_svg = []
-    # 12 columns across 880px: tile=50x50, pitch=72px -> total span = 11*72 + 50 = 842px -> start x = 19
+    # 10 tiles across 880px: tile=54x54, pitch=84px -> total span = 9*84 + 54 = 810px -> start x = 35
     for idx, (code, label, bg_hex, fg_hex) in enumerate(SKILL_TILES):
-        col_i = idx % 12
-        row_i = idx // 12
-        tx = 19 + col_i * 72
-        ty = 6 + row_i * 80
+        tx = 35 + idx * 84
+        ty = 6
         icon_d = BRAND_ICON_PATHS.get(code, "")
         tiles_svg.append(
             f'<g transform="translate({tx}, {ty})">'
-            f'<rect width="50" height="50" rx="13" fill="{bg_hex}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
-            f'<g transform="translate(12, 12) scale(1.0833)">'
+            f'<rect width="54" height="54" rx="14" fill="{bg_hex}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
+            f'<g transform="translate(13, 13) scale(1.1667)">'
             f'<path d="{icon_d}" fill="{fg_hex}"/>'
             f"</g>"
-            f'<text x="25" y="65" text-anchor="middle" font-family="{FONT_SANS}" font-size="10" font-weight="700" fill="{lbl_col}">{esc(label)}</text>'
+            f'<text x="27" y="72" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.5" font-weight="700" fill="{lbl_col}">{esc(label)}</text>'
             f"</g>"
         )
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Full-Color Tech Stack Icons">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Core Tech Stack">
   {''.join(tiles_svg)}
 </svg>
 '''
