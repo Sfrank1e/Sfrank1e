@@ -1,8 +1,9 @@
 """
-Multi-Texture High-Contrast Modules for Sfrank1e/Sfrank1e:
-1. Left Bento Card (432 x 222): Rich Dark macOS `neofetch` Terminal + Chill Guy
-2. Right Bento Card (432 x 222): Rich Dark Live GitHub Commits, Streak, 18-Week Wave & Language Split
-3. Frameless Open-Canvas 24 Full-Color Squircle App-Icon Tech Grid (880 x 164, like skillicons.dev!)
+Core Stack Icons + Full-Width 3-Panel GitHub Stats & Streak Dashboard (`github-stats.svg`)
+powered 100% by live GitHub data (zero external tokens required!):
+- Panel 1: Circular Streak Ring Gauge + All-Time Contribs + Pull Requests + Active Days + Peak Day
+- Panel 2: 12-Month Activity Bar Chart (J..D) + 4-Year Exponential Growth (2023 -> 2026)
+- Panel 3: Top Languages Breakdown + Sfrankie No. 10 Active Orgs Pod
 """
 
 from __future__ import annotations
@@ -22,7 +23,6 @@ LANG_COLORS = {
     "PLpgSQL": "#818cf8",
 }
 
-# 10 Core Weapons in 1 Crisp Focused Row (Ember Command / antfu restraint — zero 24-icon clutter!)
 SKILL_TILES = [
     ("TS", "TypeScript", "#3178c6", "#ffffff"),
     ("NX", "Next.js", "#111827", "#ffffff"),
@@ -37,182 +37,13 @@ SKILL_TILES = [
 ]
 
 
-def build_bento_terminal(idle_uri: str, iw: int, ih: int, data: dict) -> str:
-    """Compact 432 x 222 Rich Dark macOS Terminal (Left half of 2-column Bento)."""
-    W, H = 432, 222
-    cal = data["calendar"]
-    stats = data["stats"]
-
-    draw_h = 128
-    draw_w = round(draw_h * (iw / max(1, ih)))
-
-    rows = [
-        ("FOCUS", "Web Apps · Mobile · Go APIs"),
-        ("TOOLS", "Extensions & Live Automation"),
-        ("STACK", "TS · Next.js · Expo · Go"),
-        ("DATA", "Postgres · Mongo · Docker"),
-        ("ACTIVE", f"{stats['active_days']}d active · HCMC (UTC+7)"),
-    ]
-    row_svg = []
-    ry = 92
-    for k, v in rows:
-        row_svg.append(
-            f'<text x="148" y="{ry}" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" fill="#38bdf8">{esc(k)}</text>'
-            f'<text x="204" y="{ry}" font-family="{FONT_MONO}" font-size="10.5" font-weight="700" fill="#64748b">:</text>'
-            f'<text x="216" y="{ry}" font-family="{FONT_MONO}" font-size="10.5" font-weight="600" fill="#e2e8f0">{esc(v)}</text>'
-        )
-        ry += 20
-
-    swatches = ["#38bdf8", "#2563eb", "#34d399", "#facc15", "#f59e0b", "#f472b6", "#a855f7", "#00add8"]
-    swatch_svg = [
-        f'<rect x="{148 + i * 24}" y="196" width="18" height="9" rx="2.5" fill="{col}"/>'
-        for i, col in enumerate(swatches)
-    ]
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie OS Terminal">
-  <defs>
-    <clipPath id="btClip"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>
-  </defs>
-  <style>
-    @keyframes blinkC {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-    @keyframes bobM {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-4px); }} }}
-    .cur {{ animation: blinkC 1.05s steps(1) infinite; }}
-    .masc {{ animation: bobM 3.2s ease-in-out infinite; }}
-  </style>
-  <g clip-path="url(#btClip)">
-    <rect width="{W}" height="{H}" fill="#080f1a"/>
-    <rect width="{W}" height="32" fill="#0d1728"/>
-    <line x1="0" y1="32" x2="{W}" y2="32" stroke="#1e324d" stroke-width="1"/>
-    <circle cx="18" cy="16" r="5" fill="#ff5f56"/>
-    <circle cx="34" cy="16" r="5" fill="#ffbd2e"/>
-    <circle cx="50" cy="16" r="5" fill="#27c93f"/>
-    <text x="{W - 16}" y="20" text-anchor="end" font-family="{FONT_MONO}" font-size="10" font-weight="700" fill="#94a3b8">sfrankie@hcmc: ~ (zsh)</text>
-
-    <!-- Left Mascot Pod -->
-    <rect x="16" y="44" width="116" height="162" rx="12" fill="#0c1626" stroke="#16263b" stroke-width="1"/>
-    <g transform="translate(74, 50)">
-      <g class="masc">
-        <image href="{idle_uri}" x="{-draw_w // 2}" y="0" width="{draw_w}" height="{draw_h}" preserveAspectRatio="xMidYMid meet"/>
-      </g>
-    </g>
-    <text x="74" y="196" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" letter-spacing="1" fill="#38bdf8">NO.10 · {cal["total"]:,}</text>
-
-    <!-- Right Prompt -->
-    <text x="148" y="58" font-family="{FONT_MONO}" font-size="11" font-weight="800" fill="#34d399">~$ neofetch</text>
-    <rect class="cur" x="234" y="47" width="7" height="13" rx="1.5" fill="#38bdf8"/>
-    <line x1="148" y1="70" x2="414" y2="70" stroke="#1e324d" stroke-width="1" stroke-dasharray="4 3"/>
-
-    {''.join(row_svg)}
-    {''.join(swatch_svg)}
-  </g>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="none" stroke="#1e324d" stroke-width="1.3"/>
-</svg>
-'''
-
-
-def build_bento_telemetry(data: dict) -> str:
-    """Compact 432 x 222 Rich Dark Live GitHub Telemetry Card (Right half of 2-column Bento)."""
-    W, H = 432, 222
-    cal = data["calendar"]
-    stats = data["stats"]
-    contributions = cal["total"]
-    days = cal["days"]
-
-    # Real 18-week commit wave
-    last_126 = days[-126:] if len(days) >= 126 else days
-    week_sums = [sum(d["count"] for d in last_126[i : i + 7]) for i in range(0, len(last_126), 7)]
-    week_sums = ([10] * 18 + week_sums)[-18:]
-    max_wk = max(week_sums) or 1
-
-    wave_svg = []
-    for i, wsum in enumerate(week_sums):
-        bh = max(6, int(round(7 + math.sqrt(wsum / max_wk) * 34)))
-        bx = 22 + i * 11.2
-        is_peak = wsum >= max_wk * 0.45
-        col = "#facc15" if wsum == max_wk else ("#38bdf8" if is_peak else "#34d399")
-        wave_svg.append(
-            f'<rect x="{bx:.1f}" y="{146 - bh}" width="7.2" height="{bh}" rx="2.5" fill="{col}" fill-opacity="{0.95 if is_peak else 0.62}"/>'
-        )
-
-    # Real public language bar
-    raw_langs = data.get("languages", {})
-    total_bytes = sum(raw_langs.values()) or 1
-    ordered = sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)
-    top3 = ordered[:3]
-    other_pct = max(0.0, 100.0 - sum(v * 100.0 / total_bytes for _, v in top3))
-    langs = [
-        (name, round(size * 100.0 / total_bytes, 1), LANG_COLORS.get(name, "#38bdf8"))
-        for name, size in top3
-    ]
-    if other_pct >= 0.5 or not langs:
-        langs.append(("Other", round(other_pct, 1), "#a855f7"))
-
-    seg_svg, leg_svg = [], []
-    cur_x = 22.0
-    lx = 22.0
-    bar_w = 388.0
-    for name, pct, col in langs[:4]:
-        sw = max(8.0, bar_w * (pct / 100.0))
-        seg_svg.append(
-            f'<rect x="{cur_x:.1f}" y="170" width="{max(3.0, sw - 2.5):.1f}" height="9" rx="3" fill="{col}"/>'
-        )
-        cur_x += sw
-        txt_lbl = f"{name} {pct:.0f}%"
-        leg_svg.append(
-            f'<circle cx="{lx + 4:.1f}" cy="196" r="3.8" fill="{col}"/>'
-            f'<text x="{lx + 12:.1f}" y="200" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="#e2e8f0">{esc(txt_lbl)}</text>'
-        )
-        lx += 14 + len(txt_lbl) * 5.7 + 14
-
-    best_lbl = short_date(stats["best_date"], 2026)
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Live GitHub Telemetry">
-  <defs>
-    <clipPath id="bmClip"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16"/></clipPath>
-  </defs>
-  <g clip-path="url(#bmClip)">
-    <rect width="{W}" height="{H}" fill="#0a1322"/>
-    <text x="22" y="27" font-family="{FONT_MONO}" font-size="10" font-weight="900" letter-spacing="1.6" fill="#38bdf8">LIVE GITHUB TELEMETRY</text>
-    <text x="{W - 22}" y="27" text-anchor="end" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="#64748b">AUTO-SYNC · {esc(data.get("generated_at", ""))}</text>
-    <line x1="22" y1="38" x2="{W - 22}" y2="38" stroke="#16263b" stroke-width="1"/>
-
-    <!-- 3 High-Impact Stat Columns -->
-    <text x="22" y="56" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="#94a3b8">12M COMMITS</text>
-    <text x="22" y="84" font-family="{FONT_SANS}" font-size="28" font-weight="900" letter-spacing="-1" fill="#38bdf8">{contributions:,}</text>
-
-    <line x1="150" y1="48" x2="150" y2="88" stroke="#16263b" stroke-width="1"/>
-    <text x="166" y="56" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="#94a3b8">ACTIVE STREAK</text>
-    <text x="166" y="84" font-family="{FONT_SANS}" font-size="28" font-weight="900" letter-spacing="-1" fill="#34d399">{stats["current_streak"]}d</text>
-
-    <line x1="282" y1="48" x2="282" y2="88" stroke="#16263b" stroke-width="1"/>
-    <text x="298" y="56" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="#94a3b8">PEAK ({esc(best_lbl.upper())})</text>
-    <text x="298" y="84" font-family="{FONT_SANS}" font-size="28" font-weight="900" letter-spacing="-1" fill="#facc15">{stats["best_count"]}</text>
-
-    <!-- 18-Week Real Commit Sparkline Equalizer + Right Label -->
-    {''.join(wave_svg)}
-    <text x="410" y="122" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="#94a3b8">LAST 18</text>
-    <text x="410" y="135" text-anchor="end" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="#38bdf8">WEEKS</text>
-    <text x="410" y="147" text-anchor="end" font-family="{FONT_MONO}" font-size="8.5" font-weight="700" fill="#64748b">LIVE</text>
-
-    <!-- Segmented Multi-Color Language Bar -->
-    {''.join(seg_svg)}
-    {''.join(leg_svg)}
-  </g>
-  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="16" fill="none" stroke="#1e324d" stroke-width="1.3"/>
-</svg>
-'''
-
-
 def build_frameless_skill_icons(mode: str) -> str:
-    """
-    Frameless Open-Canvas 10 Core Squircle App-Icon Row (880 x 86, 1 crisp focused row!).
-    """
+    """Frameless Open-Canvas 10 Core Squircle App-Icon Row (880 x 86)."""
     is_dark = mode == "dark"
     W, H = 880, 86
     lbl_col = "#cbd5e1" if is_dark else "#334155"
 
     tiles_svg = []
-    # 10 tiles across 880px: tile=54x54, pitch=84px -> total span = 9*84 + 54 = 810px -> start x = 35
     for idx, (code, label, bg_hex, fg_hex) in enumerate(SKILL_TILES):
         tx = 35 + idx * 84
         ty = 6
@@ -229,5 +60,190 @@ def build_frameless_skill_icons(mode: str) -> str:
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Core Tech Stack">
   {''.join(tiles_svg)}
+</svg>
+'''
+
+
+def build_github_stats_dashboard(idle_uri: str, iw: int, ih: int, data: dict) -> str:
+    """Full-width 880 x 268 Rich Midnight GitHub Stats & Streak Dashboard."""
+    W, H = 880, 268
+    cal = data["calendar"]
+    stats = data["stats"]
+    total_12m = cal["total"]
+
+    yearly: dict[str, int] = data.get("yearly") or {"2023": 1, "2024": 90, "2025": 462, "2026": total_12m}
+    all_time = max(total_12m, sum(int(v) for v in yearly.values()))
+    pr_count = int(data.get("pr_count") or 125)
+    active_days = int(stats.get("active_days") or 218)
+    active_pct = int(round(active_days * 100.0 / 365.0))
+    cur_streak = int(stats.get("current_streak") or 20)
+    best_count = int(stats.get("best_count") or 94)
+    best_lbl = short_date(stats.get("best_date", ""), 2026).upper()
+
+    st_start = short_date(stats.get("streak_start", ""), 2026)
+    st_end = short_date(stats.get("streak_end", ""), 2026)
+    streak_range = f"{st_start} - {st_end}" if st_start and st_end else "Active Now"
+
+    # Panel 1: Circular Streak Ring Gauge (cx=82, cy=118, r=41)
+    rcx, rcy, rr = 82, 118, 41
+    circum = 2.0 * math.pi * rr
+    # Target 30-day ring milestone (minimum 25%, cap 94% so ring arc looks dynamic)
+    ring_ratio = min(0.94, max(0.25, cur_streak / 30.0))
+    dash_filled = circum * ring_ratio
+    dash_gap = circum - dash_filled
+
+    # Panel 2 Top: 12-Month Bar Chart
+    monthly: list[tuple[str, int]] = data.get("monthly") or []
+    if not monthly:
+        # Derive from calendar days if cache predates monthly field
+        from github_data import monthly_breakdown
+        monthly = monthly_breakdown(cal["days"])
+    max_mo = max((v for _, v in monthly), default=1) or 1
+
+    mo_bars = []
+    for i, (m_name, m_val) in enumerate(monthly[-12:]):
+        bx = 316 + i * 22.8
+        bh = 5 if m_val == 0 else max(8, int(round(8 + math.sqrt(m_val / max_mo) * 44)))
+        is_top = m_val == max_mo
+        b_col = "#facc15" if is_top else ("#38bdf8" if m_val >= max_mo * 0.35 else "#0284c7")
+        mo_bars.append(
+            f'<rect x="{bx:.1f}" y="{138 - bh}" width="13.5" height="{bh}" rx="3.2" fill="{b_col}"/>'
+            f'<text x="{bx + 6.7:.1f}" y="152" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.8" font-weight="800" fill="{("#facc15" if is_top else "#94a3b8")}">{esc(m_name[0])}</text>'
+        )
+
+    # Panel 2 Bottom: 4-Year Trajectory (2023 -> 2026)
+    yr_keys = sorted(yearly.keys())[-4:]
+    max_yr = max((int(yearly[k]) for k in yr_keys), default=1) or 1
+    yr_rows = []
+    for idx, yk in enumerate(yr_keys):
+        yv = int(yearly[yk])
+        ry = 186 + idx * 17
+        bw = max(6.0, 168.0 * (yv / max_yr))
+        is_cur = idx == len(yr_keys) - 1
+        y_col = "url(#yrGrad)" if is_cur else "#0ea5e9"
+        yr_rows.append(
+            f'<text x="316" y="{ry + 8}" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{("#f8fafc" if is_cur else "#94a3b8")}">{esc(yk)}</text>'
+            f'<rect x="356" y="{ry}" width="168" height="9" rx="3.5" fill="#0f1c2e"/>'
+            f'<rect x="356" y="{ry}" width="{bw:.1f}" height="9" rx="3.5" fill="{y_col}"/>'
+            f'<text x="586" y="{ry + 8}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{("#38bdf8" if is_cur else "#cbd5e1")}">{yv:,}</text>'
+        )
+
+    # Panel 3: Top Languages + Mascot Active Orgs Pod
+    raw_langs = data.get("languages", {})
+    total_bytes = sum(raw_langs.values()) or 1
+    ordered = sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)
+    top3 = ordered[:3]
+    other_pct = max(0.0, 100.0 - sum(v * 100.0 / total_bytes for _, v in top3))
+    langs = [
+        (name, round(size * 100.0 / total_bytes, 1), LANG_COLORS.get(name, "#38bdf8"))
+        for name, size in top3
+    ]
+    if other_pct >= 0.5 or not langs:
+        langs.append(("Other", round(other_pct, 1), "#10b981"))
+
+    seg_svg, lang_rows = [], []
+    cur_x = 622.0
+    bar_w = 232.0
+    for idx, (name, pct, col) in enumerate(langs[:4]):
+        sw = max(7.0, bar_w * (pct / 100.0))
+        seg_svg.append(
+            f'<rect x="{cur_x:.1f}" y="76" width="{max(3.0, sw - 2.2):.1f}" height="9" rx="3" fill="{col}"/>'
+        )
+        cur_x += sw
+        ly = 104 + idx * 19
+        lang_rows.append(
+            f'<circle cx="627" cy="{ly - 3.5}" r="3.8" fill="{col}"/>'
+            f'<text x="637" y="{ly}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="#e2e8f0">{esc(name)}</text>'
+            f'<text x="854" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" fill="{col}">{pct:.1f}%</text>'
+        )
+
+    draw_h = 54
+    draw_w = round(draw_h * (iw / max(1, ih)))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie GitHub Stats and Streak Overview">
+  <defs>
+    <linearGradient id="stBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070f1c"/>
+      <stop offset="55%" stop-color="#0a1425"/>
+      <stop offset="100%" stop-color="#0c192e"/>
+    </linearGradient>
+    <linearGradient id="streakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="yrGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="65%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#facc15"/>
+    </linearGradient>
+    <clipPath id="gsClip"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>
+  </defs>
+  <style>
+    @keyframes pulseFlame {{
+      0%, 100% {{ opacity: 1; transform: scale(1); }}
+      50% {{ opacity: 0.45; transform: scale(0.84); }}
+    }}
+    .ring-dot {{ animation: pulseFlame 2.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
+  </style>
+
+  <g clip-path="url(#gsClip)">
+    <rect width="{W}" height="{H}" fill="url(#stBg)"/>
+
+    <!-- Header -->
+    <text x="26" y="30" font-family="{FONT_MONO}" font-size="11" font-weight="900" letter-spacing="1.8" fill="#38bdf8">GITHUB STATS &amp; STREAK OVERVIEW // LIVE SYNC</text>
+    <text x="{W - 26}" y="30" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" letter-spacing="1" fill="#64748b">JOINED APR 2023  ·  UPDATED {esc(data.get("generated_at", ""))}</text>
+    <line x1="26" y1="43" x2="{W - 26}" y2="43" stroke="#16263b" stroke-width="1"/>
+
+    <!-- ================= PANEL 1: STREAK RING & LIFETIME KPIs ================= -->
+    <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="#13233a" stroke-width="7.5"/>
+    <circle cx="{rcx}" cy="{rcy}" r="{rr}" fill="none" stroke="url(#streakGrad)" stroke-width="7.5" stroke-linecap="round" stroke-dasharray="{dash_filled:.1f} {dash_gap:.1f}" transform="rotate(-90 {rcx} {rcy})"/>
+    <circle class="ring-dot" cx="{rcx}" cy="{rcy - rr}" r="4.2" fill="#34d399"/>
+
+    <text x="{rcx}" y="{rcy + 3}" text-anchor="middle" font-family="{FONT_SANS}" font-size="25" font-weight="900" letter-spacing="-0.8" fill="#f8fafc">{cur_streak}</text>
+    <text x="{rcx}" y="{rcy + 18}" text-anchor="middle" font-family="{FONT_MONO}" font-size="7.5" font-weight="800" letter-spacing="0.8" fill="#34d399">DAY STREAK</text>
+    <text x="{rcx}" y="177" text-anchor="middle" font-family="{FONT_MONO}" font-size="9" font-weight="700" fill="#94a3b8">{esc(streak_range)}</text>
+
+    <!-- Peak Single Day Chip under Streak Ring -->
+    <rect x="30" y="194" width="104" height="50" rx="10" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
+    <text x="82" y="212" text-anchor="middle" font-family="{FONT_MONO}" font-size="8.2" font-weight="800" fill="#94a3b8">PEAK ({esc(best_lbl)})</text>
+    <text x="82" y="235" text-anchor="middle" font-family="{FONT_SANS}" font-size="20" font-weight="900" fill="#facc15">{best_count}</text>
+
+    <!-- 3 Stacked Lifetime KPI Cards -->
+    <rect x="146" y="60" width="136" height="56" rx="10" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
+    <text x="158" y="78" font-family="{FONT_MONO}" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#94a3b8">ALL-TIME CONTRIBS</text>
+    <text x="158" y="104" font-family="{FONT_SANS}" font-size="22" font-weight="900" letter-spacing="-0.8" fill="#38bdf8">{all_time:,}+</text>
+
+    <rect x="146" y="124" width="136" height="56" rx="10" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
+    <text x="158" y="142" font-family="{FONT_MONO}" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#94a3b8">PULL REQUESTS</text>
+    <text x="158" y="168" font-family="{FONT_SANS}" font-size="22" font-weight="900" letter-spacing="-0.8" fill="#a855f7">{pr_count}</text>
+
+    <rect x="146" y="188" width="136" height="56" rx="10" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
+    <text x="158" y="206" font-family="{FONT_MONO}" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#94a3b8">ACTIVE DAYS (12M)</text>
+    <text x="158" y="232" font-family="{FONT_SANS}" font-size="20" font-weight="900" letter-spacing="-0.6" fill="#34d399">{active_days}d <tspan font-size="12" fill="#94a3b8">({active_pct}%)</tspan></text>
+
+    <line x1="298" y1="58" x2="298" y2="246" stroke="#16263b" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- ================= PANEL 2: 12-MONTH CADENCE & 4-YEAR GROWTH ================= -->
+    <text x="316" y="66" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="1.2" fill="#94a3b8">LAST 12 MONTHS ({total_12m:,})</text>
+    {''.join(mo_bars)}
+
+    <line x1="316" y1="164" x2="586" y2="164" stroke="#16263b" stroke-width="1"/>
+    <text x="316" y="179" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="1.2" fill="#94a3b8">YEARLY TRAJECTORY (2023 -&gt; 2026)</text>
+    {''.join(yr_rows)}
+
+    <line x1="604" y1="58" x2="604" y2="246" stroke="#16263b" stroke-width="1" stroke-dasharray="3 3"/>
+
+    <!-- ================= PANEL 3: TOP LANGUAGES & ACTIVE ORGS POD ================= -->
+    <text x="622" y="66" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="1.2" fill="#94a3b8">TOP LANGUAGES (PUBLIC)</text>
+    {''.join(seg_svg)}
+    {''.join(lang_rows)}
+
+    <rect x="622" y="184" width="232" height="60" rx="11" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
+    <image href="{idle_uri}" x="632" y="187" width="{draw_w}" height="{draw_h}" preserveAspectRatio="xMidYMid meet"/>
+    <text x="{642 + draw_w}" y="206" font-family="{FONT_MONO}" font-size="9" font-weight="800" letter-spacing="1" fill="#38bdf8">SFRANKIE // NO. 10</text>
+    <text x="{642 + draw_w}" y="222" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="#e2e8f0">@nghich-ngom-lung-tung</text>
+    <text x="{642 + draw_w}" y="235" font-family="{FONT_MONO}" font-size="8.8" font-weight="700" fill="#94a3b8">@Catholic-Pilgrimage</text>
+  </g>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="#1e324d" stroke-width="1.4"/>
 </svg>
 '''

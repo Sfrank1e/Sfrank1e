@@ -52,15 +52,15 @@
   </table>
 </details>
 
-<!-- 03. CORE STACK (10 Primary Tools) & LIVE TELEMETRY BENTO -->
-<h3>Core Stack &amp; Live Activity</h3>
+<!-- 03. CORE STACK (10 Primary Tools) & GITHUB STATS OVERVIEW -->
+<h3>Core Stack &amp; GitHub Stats</h3>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-icons-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/skill-icons-light.svg" /><img alt="Core Tech Stack" src="./assets/skill-icons-dark.svg" width="100%" /></picture>
 </p>
 
 <p align="center">
-  <img alt="Sfrankie OS Terminal" src="./assets/bento-terminal.svg" width="48.8%" />&nbsp;&nbsp;<img alt="Live GitHub Telemetry" src="./assets/bento-telemetry.svg" width="48.8%" />
+  <img alt="Sfrankie GitHub Stats & Streak Overview" src="./assets/github-stats.svg" width="100%" />
 </p>
 
 <!-- 04. TUNNEL CELEBRATION SIGN-OFF -->

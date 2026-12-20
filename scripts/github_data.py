@@ -68,6 +68,47 @@ def fetch_calendar(user: str) -> dict:
     return {"total": total, "days": days}
 
 
+def fetch_yearly_totals(user: str, cached_years: dict | None = None) -> dict[str, int]:
+    """
+    Fetch yearly contribution totals from 2023..current_year.
+    Completed past years are cached permanently; current year refreshes every run!
+    """
+    cur_year = datetime.now(timezone.utc).year
+    out: dict[str, int] = dict(cached_years or {})
+    for yr in range(2023, cur_year + 1):
+        key = str(yr)
+        if yr < cur_year and key in out and out[key] > 0:
+            continue
+        url = f"https://github.com/users/{user}/contributions?from={yr}-01-01&to={yr}-12-31"
+        html = _get(url).decode("utf-8")
+        m = re.search(r"([\d,]+)\s+contributions?\s+in\s+" + key, html)
+        if m:
+            out[key] = int(m.group(1).replace(",", ""))
+        elif key not in out:
+            out[key] = 0
+    return out
+
+
+def fetch_pr_count(user: str) -> int:
+    data = _api(f"/search/issues?q=author:{user}+type:pr&per_page=1")
+    return int(data.get("total_count") or 0)
+
+
+def monthly_breakdown(days: list[dict]) -> list[tuple[str, int]]:
+    """Aggregate rolling 12-month days into the 12 chronological month buckets."""
+    buckets: dict[str, int] = {}
+    order: list[str] = []
+    for d in days:
+        ym = d["date"][:7]  # YYYY-MM
+        if ym not in buckets:
+            buckets[ym] = 0
+            order.append(ym)
+        buckets[ym] += int(d["count"])
+    recent_12 = order[-12:]
+    abbr = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    return [(abbr[int(ym.split("-")[1])], buckets[ym]) for ym in recent_12]
+
+
 def calendar_stats(days: list[dict]) -> dict:
     counts = [d["count"] for d in days]
     best = max(days, key=lambda d: d["count"]) if days else {"date": "", "count": 0}
@@ -77,7 +118,10 @@ def calendar_stats(days: list[dict]) -> dict:
     idx = len(days) - 1
     if idx >= 0 and days[idx]["count"] == 0:
         idx -= 1
+    streak_end = days[idx]["date"] if idx >= 0 and days[idx]["count"] > 0 else ""
+    streak_start = streak_end
     while idx >= 0 and days[idx]["count"] > 0:
+        streak_start = days[idx]["date"]
         current += 1
         idx -= 1
 
@@ -90,6 +134,8 @@ def calendar_stats(days: list[dict]) -> dict:
         "best_date": best["date"],
         "best_count": best["count"],
         "current_streak": current,
+        "streak_start": streak_start,
+        "streak_end": streak_end,
         "longest_streak": longest,
         "active_days": sum(1 for c in counts if c > 0),
     }
@@ -153,8 +199,19 @@ def load_data() -> dict:
         if cal["days"]:
             data["calendar"] = cal
             data["stats"] = calendar_stats(cal["days"])
+            data["monthly"] = monthly_breakdown(cal["days"])
     except Exception as exc:
         print("calendar fetch failed, using cache:", exc)
+
+    try:
+        data["yearly"] = fetch_yearly_totals(USERNAME, data.get("yearly"))
+    except Exception as exc:
+        print("yearly fetch failed, using cache:", exc)
+
+    try:
+        data["pr_count"] = fetch_pr_count(USERNAME)
+    except Exception as exc:
+        print("pr count failed, using cache:", exc)
 
     try:
         data.update(fetch_repos_and_languages())
