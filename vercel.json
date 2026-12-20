@@ -1,0 +1,13 @@
+{
+  "functions": {
+    "api/hero.js": {
+      "includeFiles": "assets/hero-cinema.svg"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/hero"
+    }
+  ]
+}

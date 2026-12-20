@@ -142,12 +142,20 @@ def build_hero_compact(kick_uri: str, kw: int, kh: int, total_contributions: int
       </g>
     </g>
 
-    <!-- Top Live Pill -->
+    <!-- Top Live Pill + Real-Time Ho Chi Minh City Clock Slot -->
     <g transform="translate(38, 26)">
       <rect width="246" height="25" rx="12.5" fill="rgba(56,189,248,0.13)" stroke="rgba(56,189,248,0.42)" stroke-width="1"/>
       <circle class="live-dot" cx="15" cy="12.5" r="3.6" fill="#34d399"/>
       <text x="27" y="16" font-family="{FONT_MONO}" font-size="10" font-weight="800" letter-spacing="1.3" fill="#38bdf8">HO CHI MINH CITY // NO. 10</text>
     </g>
+    <!-- LIVE_CLOCK_START -->
+    <g transform="translate(292, 26)">
+      <rect width="102" height="25" rx="12.5" fill="rgba(15,23,42,0.72)" stroke="rgba(56,189,248,0.38)" stroke-width="1"/>
+      <circle cx="15" cy="12.5" r="5" fill="none" stroke="#facc15" stroke-width="1.3"/>
+      <path d="M 15 9.6 L 15 12.5 L 17.2 13.8" fill="none" stroke="#facc15" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="27" y="16" font-family="{FONT_MONO}" font-size="10" font-weight="800" letter-spacing="1.1" fill="#f8fafc">UTC+7 ICT</text>
+    </g>
+    <!-- LIVE_CLOCK_END -->
 
     <!-- Crisp Hero Name & Tagline -->
     <text x="38" y="118" font-family="{FONT_SANS}" font-size="66" font-weight="900" letter-spacing="-3" fill="url(#titleGrad)">sfrankie<tspan fill="#38bdf8">_</tspan></text>
