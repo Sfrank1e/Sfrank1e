@@ -1,6 +1,6 @@
 {
  "calendar": {
-  "total": 1478,
+  "total": 1480,
   "days": [
    {
     "date": "2025-12-21",
@@ -1825,7 +1825,7 @@
    {
     "date": "2026-12-20",
     "level": 2,
-    "count": 22
+    "count": 24
    }
   ]
  },
@@ -1919,17 +1919,18 @@
   }
  ],
  "languages": {
-  "JavaScript": 268277,
-  "CSS": 70246,
-  "HTML": 48665,
+  "JavaScript": 15225023,
+  "CSS": 314969,
+  "HTML": 147690,
   "Go": 5993762,
-  "TypeScript": 1296119,
-  "Python": 581622,
-  "Dockerfile": 6122,
-  "PowerShell": 3412,
+  "TypeScript": 9103521,
+  "Python": 602273,
+  "Dockerfile": 9053,
+  "PowerShell": 5576,
   "Batchfile": 2817,
-  "Shell": 861,
-  "Makefile": 512
+  "Shell": 5544,
+  "Makefile": 512,
+  "PLpgSQL": 49156
  },
  "generated_at": "2026-12-20"
 }
