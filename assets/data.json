@@ -1921,18 +1921,21 @@
   }
  ],
  "languages": {
-  "Python": 702563,
-  "JavaScript": 15225023,
-  "CSS": 314969,
-  "HTML": 147690,
-  "Go": 5993762,
-  "TypeScript": 9103521,
-  "Dockerfile": 9053,
-  "PowerShell": 5576,
-  "Batchfile": 2817,
-  "Shell": 5544,
+  "HTML": 615646,
+  "JavaScript": 36272276,
+  "PLpgSQL": 158014,
+  "Shell": 5712,
+  "Dockerfile": 11436,
+  "TypeScript": 25538707,
+  "CSS": 3620866,
+  "Python": 5594757,
+  "PowerShell": 40398,
+  "Batchfile": 9220,
+  "Go": 6150898,
   "Makefile": 512,
-  "PLpgSQL": 49156
+  "Ren'Py": 25228,
+  "Java": 548792,
+  "Procfile": 28
  },
  "generated_at": "2026-12-20",
  "monthly": [
@@ -1993,13 +1996,15 @@
  },
  "pr_count": 125,
  "language_weights": {
-  "Python": 1223.03,
-  "JavaScript": 6548.2,
-  "Go": 2448.22,
-  "TypeScript": 6224.92,
-  "PowerShell": 104.93,
-  "Shell": 97.78,
-  "PLpgSQL": 221.71
+  "JavaScript": 17540.57,
+  "PLpgSQL": 673.98,
+  "Shell": 110.74,
+  "TypeScript": 19695.93,
+  "Python": 5141.83,
+  "PowerShell": 500.62,
+  "Go": 2844.62,
+  "Ren'Py": 158.83,
+  "Java": 740.8
  },
  "lang_scope": "ALL REPOS"
 }
