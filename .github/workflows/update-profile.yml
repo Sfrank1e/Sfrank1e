@@ -34,6 +34,7 @@ jobs:
       - name: Rebuild SVGs from live GitHub data
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
           GH_USERNAME: Sfrank1e
         run: python scripts/build_assets.py
 

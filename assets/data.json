@@ -1921,12 +1921,12 @@
   }
  ],
  "languages": {
+  "Python": 702563,
   "JavaScript": 15225023,
   "CSS": 314969,
   "HTML": 147690,
   "Go": 5993762,
   "TypeScript": 9103521,
-  "Python": 602273,
   "Dockerfile": 9053,
   "PowerShell": 5576,
   "Batchfile": 2817,
@@ -1991,5 +1991,15 @@
   "2025": 462,
   "2026": 1481
  },
- "pr_count": 125
+ "pr_count": 125,
+ "language_weights": {
+  "Python": 1223.03,
+  "JavaScript": 6548.2,
+  "Go": 2448.22,
+  "TypeScript": 6224.92,
+  "PowerShell": 104.93,
+  "Shell": 97.78,
+  "PLpgSQL": 221.71
+ },
+ "lang_scope": "PUBLIC"
 }

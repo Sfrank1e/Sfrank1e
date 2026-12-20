@@ -15,12 +15,15 @@ from svg_theme import FONT_MONO, FONT_SANS, esc
 
 LANG_COLORS = {
     "JavaScript": "#f59e0b",
-    "TypeScript": "#38bdf8",
-    "Go": "#00add8",
-    "Python": "#10b981",
-    "CSS": "#a855f7",
-    "HTML": "#f97316",
-    "PLpgSQL": "#818cf8",
+    "TypeScript": "#3b82f6",
+    "Go": "#22d3ee",
+    "Python": "#34d399",
+    "PLpgSQL": "#a855f7",
+    "Rust": "#fb7185",
+    "Java": "#f97316",
+    "C#": "#c084fc",
+    "C++": "#ec4899",
+    "Shell": "#94a3b8",
 }
 
 SKILL_TILES = [
@@ -30,6 +33,7 @@ SKILL_TILES = [
     ("EP", "Expo / RN", "#312e81", "#e0e7ff"),
     ("ND", "Node.js", "#14532d", "#4ade80"),
     ("GO", "Golang", "#007d9c", "#ffffff"),
+    ("PY", "Python", "#17365d", "#ffd43b"),
     ("PG", "PostgreSQL", "#1e3a8a", "#ffffff"),
     ("MG", "MongoDB", "#064e3b", "#34d399"),
     ("FB", "Firebase", "#7c2d12", "#fbbf24"),
@@ -38,23 +42,23 @@ SKILL_TILES = [
 
 
 def build_frameless_skill_icons(mode: str) -> str:
-    """Frameless Open-Canvas 10 Core Squircle App-Icon Row (880 x 86)."""
+    """Frameless Open-Canvas 11 Core Squircle App-Icon Row (880 x 86)."""
     is_dark = mode == "dark"
     W, H = 880, 86
     lbl_col = "#cbd5e1" if is_dark else "#334155"
 
     tiles_svg = []
     for idx, (code, label, bg_hex, fg_hex) in enumerate(SKILL_TILES):
-        tx = 35 + idx * 84
+        tx = 35 + idx * 76
         ty = 6
         icon_d = BRAND_ICON_PATHS.get(code, "")
         tiles_svg.append(
             f'<g transform="translate({tx}, {ty})">'
-            f'<rect width="54" height="54" rx="14" fill="{bg_hex}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
-            f'<g transform="translate(13, 13) scale(1.1667)">'
+            f'<rect width="50" height="50" rx="13" fill="{bg_hex}" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>'
+            f'<g transform="translate(11.5, 11.5) scale(1.125)">'
             f'<path d="{icon_d}" fill="{fg_hex}"/>'
             f"</g>"
-            f'<text x="27" y="72" text-anchor="middle" font-family="{FONT_SANS}" font-size="10.5" font-weight="700" fill="{lbl_col}">{esc(label)}</text>'
+            f'<text x="25" y="69" text-anchor="middle" font-family="{FONT_SANS}" font-size="10" font-weight="700" fill="{lbl_col}">{esc(label)}</text>'
             f"</g>"
         )
 
@@ -128,33 +132,54 @@ def build_github_stats_dashboard(idle_uri: str, iw: int, ih: int, data: dict) ->
             f'<text x="586" y="{ry + 8}" text-anchor="end" font-family="{FONT_MONO}" font-size="9.5" font-weight="800" fill="{("#38bdf8" if is_cur else "#cbd5e1")}">{yv:,}</text>'
         )
 
-    # Panel 3: Top Languages + Mascot Active Orgs Pod
-    raw_langs = data.get("languages", {})
-    total_bytes = sum(raw_langs.values()) or 1
-    ordered = sorted(raw_langs.items(), key=lambda kv: kv[1], reverse=True)
-    top3 = ordered[:3]
-    other_pct = max(0.0, 100.0 - sum(v * 100.0 / total_bytes for _, v in top3))
-    langs = [
-        (name, round(size * 100.0 / total_bytes, 1), LANG_COLORS.get(name, "#38bdf8"))
-        for name, size in top3
-    ]
-    if other_pct >= 0.5 or not langs:
-        langs.append(("Other", round(other_pct, 1), "#10b981"))
+    # Panel 3: Top Languages (sqrt-weighted per-repo code breakdown) + Mascot Active Orgs Pod
+    excluded = {"HTML", "CSS", "SCSS", "Less", "Dockerfile", "Makefile", "Batchfile", "Procfile"}
+    weights: dict[str, float] = {
+        k: float(v)
+        for k, v in (data.get("language_weights") or {}).items()
+        if k not in excluded and float(v) > 0
+    }
+    if not weights:
+        weights = {
+            k: math.sqrt(int(v))
+            for k, v in data.get("languages", {}).items()
+            if k not in excluded and int(v) > 0
+        }
+    total_w = sum(weights.values()) or 1.0
+    ordered = sorted(weights.items(), key=lambda kv: kv[1], reverse=True)
+    top4 = ordered[:4]
+    if "Python" in weights and all(k != "Python" for k, _ in top4) and len(top4) == 4:
+        top4[3] = ("Python", weights["Python"])
 
+    langs = [
+        (name, round(w * 100.0 / total_w, 1), LANG_COLORS.get(name, "#38bdf8"))
+        for name, w in top4
+    ]
+    other_pct = round(max(0.0, 100.0 - sum(p for _, p, _ in langs)), 1)
+    if other_pct >= 0.3 or not langs:
+        langs.append(("SQL / Other", other_pct, "#a855f7"))
+
+    lang_scope = data.get("lang_scope", "PUBLIC")
     seg_svg, lang_rows = [], []
-    cur_x = 622.0
     bar_w = 232.0
-    for idx, (name, pct, col) in enumerate(langs[:4]):
-        sw = max(7.0, bar_w * (pct / 100.0))
+    gap = 2.2
+    display_langs = langs[:5]
+    raw_widths = [max(7.5, bar_w * (pct / 100.0)) for _, pct, _ in display_langs]
+    usable_w = bar_w - gap * max(0, len(display_langs) - 1)
+    scale_w = usable_w / (sum(raw_widths) or 1.0)
+
+    cur_x = 622.0
+    for idx, (name, pct, col) in enumerate(display_langs):
+        sw = max(4.5, raw_widths[idx] * scale_w)
         seg_svg.append(
-            f'<rect x="{cur_x:.1f}" y="76" width="{max(3.0, sw - 2.2):.1f}" height="9" rx="3" fill="{col}"/>'
+            f'<rect x="{cur_x:.1f}" y="74" width="{sw:.1f}" height="8.5" rx="3" fill="{col}"/>'
         )
-        cur_x += sw
-        ly = 104 + idx * 19
+        cur_x += sw + gap
+        ly = 100 + idx * 16.5
         lang_rows.append(
-            f'<circle cx="627" cy="{ly - 3.5}" r="3.8" fill="{col}"/>'
-            f'<text x="637" y="{ly}" font-family="{FONT_SANS}" font-size="11.5" font-weight="700" fill="#e2e8f0">{esc(name)}</text>'
-            f'<text x="854" y="{ly}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.5" font-weight="800" fill="{col}">{pct:.1f}%</text>'
+            f'<circle cx="627" cy="{ly - 3.5:.1f}" r="3.6" fill="{col}"/>'
+            f'<text x="637" y="{ly:.1f}" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="#e2e8f0">{esc(name)}</text>'
+            f'<text x="854" y="{ly:.1f}" text-anchor="end" font-family="{FONT_MONO}" font-size="10.2" font-weight="800" fill="{col}">{pct:.1f}%</text>'
         )
 
     draw_h = 54
@@ -234,7 +259,7 @@ def build_github_stats_dashboard(idle_uri: str, iw: int, ih: int, data: dict) ->
     <line x1="604" y1="58" x2="604" y2="246" stroke="#16263b" stroke-width="1" stroke-dasharray="3 3"/>
 
     <!-- ================= PANEL 3: TOP LANGUAGES & ACTIVE ORGS POD ================= -->
-    <text x="622" y="66" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="1.2" fill="#94a3b8">TOP LANGUAGES (PUBLIC)</text>
+    <text x="622" y="66" font-family="{FONT_MONO}" font-size="9.2" font-weight="800" letter-spacing="1.2" fill="#94a3b8">TOP LANGUAGES ({esc(lang_scope)})</text>
     {''.join(seg_svg)}
     {''.join(lang_rows)}
 
