@@ -200,7 +200,7 @@
       <rect x="38" y="252" width="5" height="72" rx="2.5" fill="#0284c7"/>
 
       <text x="58" y="276" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#64748b">SEASON OUTPUT</text>
-      <text x="58" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="900" fill="#0284c7">1,474+</text>
+      <text x="58" y="305" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="900" fill="#0284c7">1,476+</text>
 
       <line x1="164" y1="266" x2="164" y2="310" stroke="#dce8f5" stroke-width="1"/>
       <text x="180" y="276" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.4" fill="#64748b">PRIMARY ENGINE</text>
@@ -248,8 +248,8 @@
       <rect x="0" y="346" width="880" height="38" fill="#0f1d33"/>
       <line x1="0" y1="346" x2="880" y2="346" stroke="#0284c7" stroke-opacity="0.55" stroke-width="1.4"/>
       <g class="marquee">
-        <text x="0" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#7dd3fc">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,474+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
-        <text x="1380" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#7dd3fc">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,474+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
+        <text x="0" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#7dd3fc">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,476+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
+        <text x="1380" y="369" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5" font-weight="800" letter-spacing="1.6" fill="#7dd3fc">FULL-STACK PLAYMAKER  //  NEXT.JS 16  ·  REACT NATIVE EXPO  ·  NODE.JS  ·  GOLANG  ·  POSTGRESQL  ·  MONGODB  ·  FIREBASE  ·  CLOUDINARY  ·  GEMINI AI  ·  1,476+ COMMITS  ·  FPT UNIV SEP490  ·  </text>
       </g>
     </g>
   </g>

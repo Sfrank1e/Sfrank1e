@@ -481,7 +481,7 @@ def build_stats_telemetry(mode: str, data: dict) -> str:
     axes = []
     labels = ["WEB UI", "BACKEND", "MOBILE", "GO / SYS", "AI / RT"]
     scores = [0.96, 0.92, 0.90, 0.84, 0.88]
-    label_offsets = [(0, -64), (66, -14), (48, 56), (-48, 56), (-68, -14)]
+    label_offsets = [(0, -64), (80, -13), (52, 58), (-52, 58), (-80, -13)]
     for i, (lbl, (ox, oy)) in enumerate(zip(labels, label_offsets)):
         ang = -math.pi / 2 + (2 * math.pi * i) / 5
         ex = rcx + math.cos(ang) * rr
