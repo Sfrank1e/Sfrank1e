@@ -1,7 +1,7 @@
 <div align="center">
 
-<!-- 01. BESPOKE STADIUM CINEMA HERO -->
-<img alt="Sfrankie — Full-Stack Web, Mobile & Tooling Builder" src="./assets/hero-cinema.svg" width="100%" />
+<!-- 01. BESPOKE STADIUM CINEMA HERO (Live Real-Time Ho Chi Minh City Clock via Vercel) -->
+<img alt="Sfrankie — Full-Stack Web, Mobile & Tooling Builder" src="https://profile-all-stats.vercel.app/api/hero" width="100%" />
 
 <p align="center">
   <samp>
