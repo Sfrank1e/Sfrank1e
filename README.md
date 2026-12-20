@@ -1,66 +1,31 @@
 <div align="center">
 
-<!-- 01. STADIUM CINEMA HERO BANNER -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/hero-cinema-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/hero-cinema-light.svg" /><img alt="Sfrankie — Full-Stack Web & Mobile Playmaker" src="./assets/hero-cinema-dark.svg" width="100%" /></picture>
+<!-- 01. COMPACT MIDNIGHT STADIUM CINEMA HERO -->
+<img alt="Sfrankie — Full-Stack Web & Mobile Developer" src="./assets/hero-cinema.svg" width="100%" />
 
-<br />
-<br />
+<!-- 02. FRAMELESS CYCLING CODE TAGLINE + 5 VIBRANT SOLID PILLS -->
+<a href="https://t.me/Sfrankieee"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/typing-bar-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/typing-bar-light.svg" /><img alt="Sfrankie Live Status & Quick Links" src="./assets/typing-bar-dark.svg" width="100%" /></picture></a>
 
-<!-- 02. SFRANKIE OS NEOFETCH TERMINAL -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/terminal-os-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/terminal-os-light.svg" /><img alt="Sfrankie OS Neofetch Terminal" src="./assets/terminal-os-dark.svg" width="100%" /></picture>
-
-<br />
-<br />
-
-<!-- 03. TACTICAL 4-3-3 TECH STACK PITCH -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stack-formation-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stack-formation-light.svg" /><img alt="Sfrankie Tactical 4-3-3 Tech Stack Formation" src="./assets/stack-formation-dark.svg" width="100%" /></picture>
-
-<br />
-<br />
-
-<!-- 04. FEATURED ECOSYSTEM — 4 INDIVIDUALLY CLICKABLE CARDS (Zero inner whitespace inside <a> to prevent GitHub link underlines!) -->
+<!-- 03. 2-COLUMN BENTO SPLIT: MACOS TERMINAL (LEFT) + LIVE GITHUB TELEMETRY (RIGHT) -->
 <p align="center">
-  <a href="https://github.com/Catholic-Pilgrimage"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-catholic-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-catholic-light.svg" /><img alt="Catholic Pilgrimage SEP490" src="./assets/card-catholic-dark.svg" width="48.8%" /></picture></a>&nbsp;&nbsp;<a href="https://github.com/Sfrank1e"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-portfolio-light.svg" /><img alt="Sfrankie Portfolio OS" src="./assets/card-portfolio-dark.svg" width="48.8%" /></picture></a>
-</p>
-<p align="center">
-  <a href="https://github.com/nghich-ngom-lung-tung/grok2api-server"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-grok-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-grok-light.svg" /><img alt="grok2api-server" src="./assets/card-grok-dark.svg" width="48.8%" /></picture></a>&nbsp;&nbsp;<a href="https://github.com/nghich-ngom-lung-tung/SFranKey-Tools"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/card-tools-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/card-tools-light.svg" /><img alt="SFranKey-Tools & Suite" src="./assets/card-tools-dark.svg" width="48.8%" /></picture></a>
-</p>
-
-<!-- 05. 3D CONTRIBUTION CALENDAR SKYLINE -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/isometric-city-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/isometric-city-light.svg" /><img alt="Sfrankie 3D Contribution Calendar Skyline" src="./assets/isometric-city-dark.svg" width="100%" /></picture>
-
-<br />
-<br />
-
-<!-- 06. STADIUM VAR TELEMETRY HUD -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="./assets/stats-telemetry-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/stats-telemetry-light.svg" /><img alt="Sfrankie Stadium VAR Telemetry HUD" src="./assets/stats-telemetry-dark.svg" width="100%" /></picture>
-
-<br />
-<br />
-
-<!-- 07. INTERACTIVE COLLAPSIBLE ARCHITECTURE & QUICK LINKS -->
-<details>
-  <summary><strong>Open Matchday Dossier · Architecture Notes &amp; Direct Links</strong></summary>
-  <br />
-  <table>
-    <tr>
-      <td align="left"><strong>Live Thesis Platform</strong></td>
-      <td align="left"><a href="https://www.catholicpilgrimage.id.vn/">catholicpilgrimage.id.vn</a></td>
-    </tr>
-    <tr>
-      <td align="left"><strong>Organizations</strong></td>
-      <td align="left"><a href="https://github.com/Catholic-Pilgrimage">@Catholic-Pilgrimage</a> · <a href="https://github.com/nghich-ngom-lung-tung">@nghich-ngom-lung-tung</a></td>
-    </tr>
-    <tr>
-      <td align="left"><strong>Direct Contact</strong></td>
-      <td align="left"><a href="mailto:edentuan1741@gmail.com">edentuan1741@gmail.com</a> · <a href="https://t.me/Sfrankieee">t.me/Sfrankieee</a></td>
-    </tr>
-  </table>
-</details>
-
-<!-- 08. TUNNEL CELEBRATION SIGN-OFF -->
-<p align="center">
-  <a href="https://t.me/Sfrankieee"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/footer-touchline-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/footer-touchline-light.svg" /><img alt="Connect with Sfrankie on Telegram" src="./assets/footer-touchline-dark.svg" width="100%" /></picture></a>
+  <img alt="Sfrankie OS Terminal" src="./assets/bento-terminal.svg" width="48.8%" />&nbsp;&nbsp;<img alt="Live GitHub Telemetry" src="./assets/bento-telemetry.svg" width="48.8%" />
 </p>
 
 </div>
+
+<details open>
+  <summary><h2>Tech Arsenal</h2></summary>
+  <p align="center">
+    <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/skill-icons-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/skill-icons-light.svg" /><img alt="24 Full-Stack Tech Icons" src="./assets/skill-icons-dark.svg" width="100%" /></picture>
+  </p>
+</details>
+
+<details open>
+  <summary><h2>Featured Ecosystem</h2></summary>
+  <p align="center">
+    <a href="https://github.com/Catholic-Pilgrimage"><img alt="Catholic Pilgrimage SEP490" src="./assets/card-catholic.svg" width="48.8%" /></a>&nbsp;&nbsp;<a href="https://www.catholicpilgrimage.id.vn/"><img alt="Sfrankie Portfolio OS" src="./assets/card-portfolio.svg" width="48.8%" /></a>
+  </p>
+  <p align="center">
+    <a href="https://github.com/nghich-ngom-lung-tung/grok2api-server"><img alt="grok2api-server" src="./assets/card-grok.svg" width="48.8%" /></a>&nbsp;&nbsp;<a href="https://github.com/nghich-ngom-lung-tung/SFranKey-Tools"><img alt="SFranKey-Tools Suite" src="./assets/card-tools.svg" width="48.8%" /></a>
+  </p>
+</details>

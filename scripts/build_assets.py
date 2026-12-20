@@ -1,6 +1,6 @@
 """
-Build all 20 v3 Showstopper SVGs for Sfrank1e/Sfrank1e directly from LIVE GitHub data.
-Run locally or inside GitHub Actions:  python scripts/build_assets.py
+Build compact, high-contrast, multi-textured GitHub Profile SVGs for Sfrank1e/Sfrank1e
+directly from LIVE GitHub data (no 3D isometric bloat, rich dark contrast islands + frameless color tiles).
 """
 
 from __future__ import annotations
@@ -9,14 +9,13 @@ from pathlib import Path
 
 from github_data import load_data
 from svg_theme import encode_sprite_png
-from svg_heroes import build_footer_tunnel, build_hero_cinema
-from svg_sections import (
-    PROJECTS,
-    build_project_card,
-    build_stack_formation,
-    build_stats_telemetry,
+from svg_heroes import build_hero_compact, build_typing_bar
+from svg_sections import PROJECTS, build_project_card
+from svg_extras import (
+    build_bento_telemetry,
+    build_bento_terminal,
+    build_frameless_skill_icons,
 )
-from svg_extras import build_isometric_skyline, build_terminal_os
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 ASSETS_DIR = REPO_ROOT / "assets"
@@ -25,61 +24,59 @@ SPRITES_DIR = ASSETS_DIR / "sprites"
 
 def main() -> None:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
-    # Remove any old v4 SVGs so assets/ stays 100% clean
-    for old_name in ("hero", "work", "stack", "footer"):
-        for m in ("dark", "light"):
-            f = ASSETS_DIR / f"{old_name}-{m}.svg"
-            if f.exists():
-                f.unlink()
+    # Clean all previous SVGs so no unused files remain in assets/
+    for old_svg in ASSETS_DIR.glob("*.svg"):
+        old_svg.unlink()
 
     data = load_data()
     total_contributions = data["calendar"]["total"]
+    streak = data["stats"]["current_streak"]
 
-    kick_uri, kw, kh = encode_sprite_png(SPRITES_DIR / "kick_volley.webp", max_height=228)
-    idle_uri, iw, ih = encode_sprite_png(SPRITES_DIR / "idle.webp", max_height=176)
-    peek_uri, pw, ph = encode_sprite_png(SPRITES_DIR / "peek_hat.webp", max_height=80)
-    hype_uri, hw, hh = encode_sprite_png(SPRITES_DIR / "hype.webp", max_height=126)
+    kick_uri, kw, kh = encode_sprite_png(SPRITES_DIR / "kick_volley.webp", max_height=196)
+    idle_uri, iw, ih = encode_sprite_png(SPRITES_DIR / "idle.webp", max_height=150)
     drib_uri, dw, dh = encode_sprite_png(SPRITES_DIR / "dribble.webp", max_height=92)
 
+    # 1. Rich Midnight Stadium Hero (unified dark contrast island for both Light & Dark GitHub!)
+    (ASSETS_DIR / "hero-cinema.svg").write_text(
+        build_hero_compact(kick_uri, kw, kh, total_contributions=total_contributions),
+        encoding="utf-8",
+    )
+
+    # 2. Frameless Open-Canvas Cycling Typing Bar + 5 Solid Vibrant Action Pills (Dark/Light text)
     for mode in ("dark", "light"):
-        (ASSETS_DIR / f"hero-cinema-{mode}.svg").write_text(
-            build_hero_cinema(mode, kick_uri, kw, kh, total_contributions=total_contributions),
+        (ASSETS_DIR / f"typing-bar-{mode}.svg").write_text(
+            build_typing_bar(mode, total_contributions=total_contributions, streak=streak),
             encoding="utf-8",
         )
-        (ASSETS_DIR / f"terminal-os-{mode}.svg").write_text(
-            build_terminal_os(mode, idle_uri, iw, ih, data),
+
+    # 3. 2-Column Rich Dark Bento Pair: Left = macOS Neofetch Terminal, Right = Live GitHub Telemetry
+    (ASSETS_DIR / "bento-terminal.svg").write_text(
+        build_bento_terminal(idle_uri, iw, ih, data),
+        encoding="utf-8",
+    )
+    (ASSETS_DIR / "bento-telemetry.svg").write_text(
+        build_bento_telemetry(data),
+        encoding="utf-8",
+    )
+
+    # 4. Frameless 24 Full-Color Squircle App-Icon Grid (Dark/Light text labels)
+    for mode in ("dark", "light"):
+        (ASSETS_DIR / f"skill-icons-{mode}.svg").write_text(
+            build_frameless_skill_icons(mode),
             encoding="utf-8",
         )
-        (ASSETS_DIR / f"isometric-city-{mode}.svg").write_text(
-            build_isometric_skyline(mode, data),
-            encoding="utf-8",
-        )
-        (ASSETS_DIR / f"stack-formation-{mode}.svg").write_text(
-            build_stack_formation(mode, peek_uri, pw, ph),
-            encoding="utf-8",
-        )
-        for proj in PROJECTS:
-            (ASSETS_DIR / f"card-{proj['slug']}-{mode}.svg").write_text(
-                build_project_card(mode, proj, drib_uri, dw, dh),
-                encoding="utf-8",
-            )
-        (ASSETS_DIR / f"stats-telemetry-{mode}.svg").write_text(
-            build_stats_telemetry(mode, data),
-            encoding="utf-8",
-        )
-        (ASSETS_DIR / f"footer-touchline-{mode}.svg").write_text(
-            build_footer_tunnel(mode, hype_uri, hw, hh),
+
+    # 5. 4 Rich Midnight Mini-UI Project Cards (high-contrast dark islands on both Light & Dark GitHub!)
+    for proj in PROJECTS:
+        (ASSETS_DIR / f"card-{proj['slug']}.svg").write_text(
+            build_project_card("dark", proj, drib_uri, dw, dh),
             encoding="utf-8",
         )
 
     files = sorted(ASSETS_DIR.glob("*.svg"))
-    print(f"GENERATED {len(files)} v3 SHOWSTOPPER SVGs (LIVE GITHUB DATA):")
+    print(f"GENERATED {len(files)} COMPACT HIGH-CONTRAST SVGs:")
     for f in files:
-        print(f"  {f.name:34s} {f.stat().st_size / 1024:6.1f} KB")
-    st = data["stats"]
-    print(
-        f"LIVE STATS -> Total: {total_contributions:,} | Best: {st['best_date']} ({st['best_count']}) | Streak: {st['current_streak']}d"
-    )
+        print(f"  {f.name:28s} {f.stat().st_size / 1024:6.1f} KB")
 
 
 if __name__ == "__main__":
