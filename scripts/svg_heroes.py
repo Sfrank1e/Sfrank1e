@@ -263,3 +263,79 @@ def build_typing_bar(mode: str, total_contributions: int = 1476, streak: int = 2
   {''.join(pill_svg)}
 </svg>
 '''
+
+
+def build_footer_tunnel(hype_uri: str, hw: int, hh: int) -> str:
+    """Rich Midnight Stadium Tunnel Celebration Outro with radiating light rays & sparkles."""
+    W, H = 880, 134
+    draw_h = 108
+    draw_w = round(draw_h * (hw / max(1, hh)))
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="Sfrankie Tunnel Celebration Footer">
+  <defs>
+    <linearGradient id="tunBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#07111e"/>
+      <stop offset="50%" stop-color="#0d1829"/>
+      <stop offset="100%" stop-color="#07111e"/>
+    </linearGradient>
+    <radialGradient id="tunGlow" cx="12%" cy="55%" r="36%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="tunBeam" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="tunClip"><rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18"/></clipPath>
+  </defs>
+  <style>
+    @keyframes hypeHop {{
+      0%, 100% {{ transform: translateY(0px) rotate(0deg); }}
+      50% {{ transform: translateY(-6px) rotate(-1.5deg); }}
+    }}
+    @keyframes starTwinkle {{
+      0%, 100% {{ opacity: 0.25; transform: scale(0.75); }}
+      50% {{ opacity: 1; transform: scale(1.18); }}
+    }}
+    .hype {{ animation: hypeHop 2.4s ease-in-out infinite; }}
+    .s1 {{ animation: starTwinkle 2.1s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }}
+    .s2 {{ animation: starTwinkle 2.7s ease-in-out 0.8s infinite; transform-box: fill-box; transform-origin: center; }}
+    .s3 {{ animation: starTwinkle 2.4s ease-in-out 1.4s infinite; transform-box: fill-box; transform-origin: center; }}
+  </style>
+  <g clip-path="url(#tunClip)">
+    <rect width="{W}" height="{H}" fill="url(#tunBg)"/>
+    <rect width="{W}" height="{H}" fill="url(#tunGlow)"/>
+
+    <g stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.2">
+      <line x1="88" y1="74" x2="250" y2="0"/>
+      <line x1="88" y1="74" x2="360" y2="0"/>
+      <line x1="88" y1="74" x2="0" y2="12"/>
+      <line x1="88" y1="74" x2="260" y2="134"/>
+    </g>
+
+    <path class="s1" d="M 38 30 L 40 22 L 42 30 L 50 32 L 42 34 L 40 42 L 38 34 L 30 32 Z" fill="#facc15"/>
+    <path class="s2" d="M 142 26 L 143.5 20 L 145 26 L 151 27.5 L 145 29 L 143.5 35 L 142 29 L 136 27.5 Z" fill="#38bdf8"/>
+    <path class="s3" d="M 656 26 L 657.5 21 L 659 26 L 664 27.5 L 659 29 L 657.5 34 L 656 29 L 651 27.5 Z" fill="#facc15"/>
+
+    <ellipse cx="88" cy="118" rx="44" ry="6" fill="rgba(0,0,0,0.48)"/>
+    <g transform="translate(88, 18)">
+      <g class="hype">
+        <image href="{hype_uri}" x="{-draw_w // 2}" y="0" width="{draw_w}" height="{draw_h}" preserveAspectRatio="xMidYMid meet"/>
+      </g>
+    </g>
+
+    <text x="164" y="48" font-family="{FONT_MONO}" font-size="10" font-weight="800" letter-spacing="2" fill="#38bdf8">FULL-TIME WHISTLE // OPEN TO COLLABORATE</text>
+    <text x="164" y="79" font-family="{FONT_SANS}" font-size="24" font-weight="900" letter-spacing="-0.8" fill="#f1f5f9">Ready for the next big build together<tspan fill="#38bdf8">_</tspan></text>
+    <text x="164" y="104" font-family="{FONT_MONO}" font-size="11" font-weight="600" fill="#94a3b8">edentuan1741@gmail.com  ·  t.me/Sfrankieee  ·  catholicpilgrimage.id.vn</text>
+
+    <g transform="translate(698, 45)">
+      <rect width="150" height="42" rx="21" fill="#38bdf8"/>
+      <text x="75" y="25" text-anchor="middle" font-family="{FONT_MONO}" font-size="11" font-weight="900" letter-spacing="1.2" fill="#06101c">PING TELEGRAM -&gt;</text>
+    </g>
+
+    <rect x="44" y="124" width="792" height="2" fill="url(#tunBeam)"/>
+  </g>
+  <rect x="1" y="1" width="{W - 2}" height="{H - 2}" rx="18" fill="none" stroke="#1e324d" stroke-width="1.4"/>
+</svg>
+'''

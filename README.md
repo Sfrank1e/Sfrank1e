@@ -29,3 +29,9 @@
     <a href="https://github.com/nghich-ngom-lung-tung/grok2api-server"><img alt="grok2api-server" src="./assets/card-grok.svg" width="48.8%" /></a>&nbsp;&nbsp;<a href="https://github.com/nghich-ngom-lung-tung/SFranKey-Tools"><img alt="SFranKey-Tools Suite" src="./assets/card-tools.svg" width="48.8%" /></a>
   </p>
 </details>
+
+<br />
+
+<p align="center">
+  <a href="https://t.me/Sfrankieee"><img alt="Connect with Sfrankie on Telegram" src="./assets/footer-touchline.svg" width="100%" /></a>
+</p>

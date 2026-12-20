@@ -9,7 +9,7 @@ from pathlib import Path
 
 from github_data import load_data
 from svg_theme import encode_sprite_png
-from svg_heroes import build_hero_compact, build_typing_bar
+from svg_heroes import build_footer_tunnel, build_hero_compact, build_typing_bar
 from svg_sections import PROJECTS, build_project_card
 from svg_extras import (
     build_bento_telemetry,
@@ -35,6 +35,7 @@ def main() -> None:
     kick_uri, kw, kh = encode_sprite_png(SPRITES_DIR / "kick_volley.webp", max_height=196)
     idle_uri, iw, ih = encode_sprite_png(SPRITES_DIR / "idle.webp", max_height=150)
     drib_uri, dw, dh = encode_sprite_png(SPRITES_DIR / "dribble.webp", max_height=92)
+    hype_uri, hw, hh = encode_sprite_png(SPRITES_DIR / "hype.webp", max_height=126)
 
     # 1. Rich Midnight Stadium Hero (unified dark contrast island for both Light & Dark GitHub!)
     (ASSETS_DIR / "hero-cinema.svg").write_text(
@@ -72,6 +73,12 @@ def main() -> None:
             build_project_card("dark", proj, drib_uri, dw, dh),
             encoding="utf-8",
         )
+
+    # 6. Rich Midnight Tunnel Celebration Sign-Off Footer
+    (ASSETS_DIR / "footer-touchline.svg").write_text(
+        build_footer_tunnel(hype_uri, hw, hh),
+        encoding="utf-8",
+    )
 
     files = sorted(ASSETS_DIR.glob("*.svg"))
     print(f"GENERATED {len(files)} COMPACT HIGH-CONTRAST SVGs:")
