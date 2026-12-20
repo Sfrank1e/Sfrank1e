@@ -163,18 +163,20 @@ def build_bento_telemetry(data: dict) -> str:
 
     seg_svg, leg_svg = [], []
     cur_x = 22.0
+    lx = 22.0
     bar_w = 388.0
-    for idx, (name, pct, col) in enumerate(langs[:4]):
+    for name, pct, col in langs[:4]:
         sw = max(8.0, bar_w * (pct / 100.0))
         seg_svg.append(
             f'<rect x="{cur_x:.1f}" y="170" width="{max(3.0, sw - 2.5):.1f}" height="9" rx="3" fill="{col}"/>'
         )
         cur_x += sw
-        lx = 22 + idx * 98
+        txt_lbl = f"{name} {pct:.0f}%"
         leg_svg.append(
-            f'<circle cx="{lx + 4}" cy="196" r="3.8" fill="{col}"/>'
-            f'<text x="{lx + 12}" y="200" font-family="{FONT_MONO}" font-size="9.5" font-weight="700" fill="#e2e8f0">{esc(name[:6])} {pct:.0f}%</text>'
+            f'<circle cx="{lx + 4:.1f}" cy="196" r="3.8" fill="{col}"/>'
+            f'<text x="{lx + 12:.1f}" y="200" font-family="{FONT_MONO}" font-size="9.2" font-weight="700" fill="#e2e8f0">{esc(txt_lbl)}</text>'
         )
+        lx += 14 + len(txt_lbl) * 5.7 + 14
 
     best_lbl = short_date(stats["best_date"], 2026)
 

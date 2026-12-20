@@ -126,14 +126,19 @@ def _public_repos() -> list[dict]:
 def fetch_repos_and_languages() -> dict:
     repos = _public_repos()
     lang_bytes: dict[str, int] = {}
+    complete_langs = True
     for r in repos:
         try:
             for name, size in _api(f"/repos/{r['full_name']}/languages").items():
                 lang_bytes[name] = lang_bytes.get(name, 0) + int(size)
         except Exception as exc:
             print("languages failed:", r["full_name"], exc)
+            complete_langs = False
     repos.sort(key=lambda r: r["pushed_at"], reverse=True)
-    return {"repos": repos, "languages": lang_bytes}
+    out: dict = {"repos": repos}
+    if complete_langs and lang_bytes:
+        out["languages"] = lang_bytes
+    return out
 
 
 def load_data() -> dict:

@@ -203,20 +203,19 @@ def build_typing_bar(mode: str, total_contributions: int = 1476, streak: int = 2
     txt_col = "#38bdf8" if is_dark else "#0369a1"
 
     pills = [
-        ("LIVE THESIS", "CATHOLIC PILGRIMAGE", "#059669", "#10b981"),
+        ("THESIS", "SEP490 LIVE", "#059669", "#10b981"),
         ("TELEGRAM", "@SFRANKIEEE", "#0284c7", "#38bdf8"),
-        ("EMAIL", "EDENTUAN1741", "#dc2626", "#ef4444"),
-        ("COMMITS", f"{total_contributions:,}+ (12M)", "#7c3aed", "#8b5cf6"),
-        ("STREAK", f"{streak} DAYS ACTIVE", "#d97706", "#f59e0b"),
+        ("MAIL", "EDENTUAN1741", "#dc2626", "#ef4444"),
+        ("COMMITS", f"{total_contributions:,}+", "#7c3aed", "#8b5cf6"),
+        ("STREAK", f"{streak} DAYS", "#d97706", "#f59e0b"),
     ]
     pill_svg = []
-    # Measure total width to center all 5 vibrant pills
     widths = []
     for k, v, _, _ in pills:
-        w1 = len(k) * 6.8 + 18
-        w2 = len(v) * 6.9 + 18
+        w1 = len(k) * 6.6 + 16
+        w2 = len(v) * 6.7 + 16
         widths.append((w1, w2, w1 + w2))
-    gap = 10
+    gap = 9
     total_w = sum(x[2] for x in widths) + gap * (len(pills) - 1)
     px = (W - total_w) / 2.0
 

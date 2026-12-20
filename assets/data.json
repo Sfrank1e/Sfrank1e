@@ -1919,18 +1919,17 @@
   }
  ],
  "languages": {
-  "JavaScript": 15225023,
-  "CSS": 314969,
-  "HTML": 147690,
+  "JavaScript": 268277,
+  "CSS": 70246,
+  "HTML": 48665,
   "Go": 5993762,
-  "TypeScript": 9103521,
-  "Python": 602273,
-  "Dockerfile": 9053,
-  "PowerShell": 5576,
+  "TypeScript": 1296119,
+  "Python": 581622,
+  "Dockerfile": 6122,
+  "PowerShell": 3412,
   "Batchfile": 2817,
-  "Shell": 5544,
-  "Makefile": 512,
-  "PLpgSQL": 49156
+  "Shell": 861,
+  "Makefile": 512
  },
  "generated_at": "2026-12-20"
 }
