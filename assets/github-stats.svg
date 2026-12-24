@@ -29,7 +29,7 @@
 
     <!-- Header -->
     <text x="26" y="30" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="900" letter-spacing="1.8" fill="#38bdf8">GITHUB STATS &amp; STREAK OVERVIEW // LIVE SYNC</text>
-    <text x="854" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#64748b">JOINED APR 2023  ·  UPDATED 2026-12-23</text>
+    <text x="854" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#64748b">JOINED APR 2023  ·  UPDATED 2026-12-24</text>
     <line x1="26" y1="43" x2="854" y2="43" stroke="#16263b" stroke-width="1"/>
 
     <!-- ================= PANEL 1: STREAK RING & LIFETIME KPIs ================= -->
