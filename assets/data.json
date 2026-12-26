@@ -1,6 +1,6 @@
 {
  "calendar": {
-  "total": 1518,
+  "total": 1545,
   "days": [
    {
     "date": "2025-12-21",
@@ -1851,17 +1851,22 @@
     "date": "2026-12-25",
     "level": 0,
     "count": 0
+   },
+   {
+    "date": "2026-12-26",
+    "level": 3,
+    "count": 27
    }
   ]
  },
  "stats": {
   "best_date": "2026-10-14",
   "best_count": 94,
-  "current_streak": 24,
-  "streak_start": "2026-12-01",
-  "streak_end": "2026-12-24",
+  "current_streak": 1,
+  "streak_start": "2026-12-26",
+  "streak_end": "2026-12-26",
   "longest_streak": 24,
-  "active_days": 222
+  "active_days": 223
  },
  "repos": [
   {
@@ -1951,7 +1956,7 @@
   "PLpgSQL": 158014,
   "Shell": 5712,
   "Dockerfile": 11436,
-  "TypeScript": 26837854,
+  "TypeScript": 26863249,
   "CSS": 3631269,
   "Python": 6077458,
   "PowerShell": 40398,
@@ -1962,7 +1967,7 @@
   "Java": 548792,
   "Procfile": 28
  },
- "generated_at": "2026-12-25",
+ "generated_at": "2026-12-26",
  "monthly": [
   [
    "Jan",
@@ -2010,21 +2015,21 @@
   ],
   [
    "Dec",
-   226
+   253
   ]
  ],
  "yearly": {
   "2023": 1,
   "2024": 90,
   "2025": 462,
-  "2026": 1539
+  "2026": 1542
  },
  "pr_count": 125,
  "language_weights": {
   "JavaScript": 17681.52,
   "PLpgSQL": 673.98,
   "Shell": 110.74,
-  "TypeScript": 20830.62,
+  "TypeScript": 20843.65,
   "Python": 5271.89,
   "PowerShell": 500.62,
   "Go": 2844.62,
