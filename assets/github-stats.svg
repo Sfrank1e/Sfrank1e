@@ -29,7 +29,7 @@
 
     <!-- Header -->
     <text x="26" y="30" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11" font-weight="900" letter-spacing="1.8" fill="#38bdf8">GITHUB STATS &amp; STREAK OVERVIEW // LIVE SYNC</text>
-    <text x="854" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#64748b">JOINED APR 2023  ·  UPDATED 2026-12-26</text>
+    <text x="854" y="30" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="9.5" font-weight="700" letter-spacing="1" fill="#64748b">JOINED APR 2023  ·  UPDATED 2026-12-27</text>
     <line x1="26" y1="43" x2="854" y2="43" stroke="#16263b" stroke-width="1"/>
 
     <!-- ================= PANEL 1: STREAK RING & LIFETIME KPIs ================= -->
@@ -57,7 +57,7 @@
 
     <rect x="146" y="188" width="136" height="56" rx="10" fill="#0d1a2e" stroke="#1e324d" stroke-width="1"/>
     <text x="158" y="206" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="8.5" font-weight="800" letter-spacing="0.8" fill="#94a3b8">ACTIVE DAYS (12M)</text>
-    <text x="158" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-0.6" fill="#34d399">223d <tspan font-size="12" fill="#94a3b8">(61%)</tspan></text>
+    <text x="158" y="232" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="900" letter-spacing="-0.6" fill="#34d399">221d <tspan font-size="12" fill="#94a3b8">(61%)</tspan></text>
 
     <line x1="298" y1="58" x2="298" y2="246" stroke="#16263b" stroke-width="1" stroke-dasharray="3 3"/>
 
