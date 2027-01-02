@@ -1,6 +1,6 @@
 {
  "calendar": {
-  "total": 1630,
+  "total": 1654,
   "days": [
    {
     "date": "2025-12-28",
@@ -1854,8 +1854,8 @@
    },
    {
     "date": "2027-01-02",
-    "level": 1,
-    "count": 1
+    "level": 2,
+    "count": 25
    }
   ]
  },
@@ -1952,13 +1952,13 @@
  ],
  "languages": {
   "HTML": 616344,
-  "JavaScript": 36321599,
+  "JavaScript": 36328244,
   "PLpgSQL": 158014,
   "Shell": 10400,
   "Dockerfile": 11436,
-  "TypeScript": 28061222,
-  "CSS": 3668854,
-  "Python": 7215409,
+  "TypeScript": 28355371,
+  "CSS": 3668958,
+  "Python": 7541100,
   "PowerShell": 40398,
   "Batchfile": 9220,
   "Go": 6150898,
@@ -2015,7 +2015,7 @@
   ],
   [
    "Jan",
-   9
+   33
   ]
  ],
  "yearly": {
@@ -2023,15 +2023,15 @@
   "2024": 90,
   "2025": 462,
   "2026": 1621,
-  "2027": 9
+  "2027": 33
  },
  "pr_count": 125,
  "language_weights": {
-  "JavaScript": 17838.6,
+  "JavaScript": 17847.7,
   "PLpgSQL": 673.98,
   "Shell": 179.21,
-  "TypeScript": 21649.96,
-  "Python": 6279.54,
+  "TypeScript": 21756.99,
+  "Python": 6361.2,
   "PowerShell": 500.62,
   "Go": 2844.62,
   "Ren'Py": 158.83,
